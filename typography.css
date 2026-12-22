@@ -1,0 +1,15 @@
+.text-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.text-tabular {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

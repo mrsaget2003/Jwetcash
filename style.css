@@ -1,0 +1,22 @@
+:root {
+  --color-bg-primary: #131A22;
+  --color-surface: #24465C;
+  --color-brand: #2E9C94;
+  --color-brand-hover: #257E77;
+  --color-link: #38BDF8;
+  --color-link-hover: #0EA5E9;
+  --color-accent: #E8491C;
+  --color-accent-hover: #C73C13;
+  --color-alert: #C13A52;
+  --color-alert-hover: #A32D42;
+  --color-text-primary: #DDE1EC;
+  --color-text-secondary: #9AA3B5;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
