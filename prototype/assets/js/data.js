@@ -200,10 +200,10 @@ window.JC_DATA = (function () {
       id: 'x' + i, name: n, prov: PROVIDERS[i % PROVIDERS.length], cat: extraCats[i],
       icon: ic[i % ic.length], g: pal[i % pal.length], tag: i % 7 === 0 ? 'NOUVO' : null
     }));
-    // Déduplication par nom + RTP indicatif stable
+    // Déduplication par nom (RTP réel : fourni par l'agrégateur de jeux, jamais inventé)
     const seen = new Set();
     return src.filter(g => (seen.has(g.name) ? false : seen.add(g.name)))
-      .map((g, i) => ({ ...g, idx: i, rtp: (94 + ((i * 37) % 55) / 10).toFixed(2) }));
+      .map((g, i) => ({ ...g, idx: i }));
   })();
 
   return { leagues, sports, matches, multis, bgames, PROVIDERS, CATS, catalog, slots, livecasino, popular, nouveau, jackpots, winners, promos, bets, messages };

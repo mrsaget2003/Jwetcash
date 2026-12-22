@@ -155,11 +155,62 @@
     if (inp) { inp.value = q.textContent.replace(/\s/g, ''); inp.dispatchEvent(new Event('input')); }
   });
 
+  /* Règles métier des formulaires (mode démo, à reprendre côté serveur).
+     Renvoie un message d'erreur, ou '' si l'action est acceptée et appliquée. */
+  const W = window.JC_WALLET, U = window.JC_UTIL;
+  const day = () => new Date().toISOString().slice(0, 10);
+  const daily = k => { try { const o = JSON.parse(localStorage.getItem(k) || '{}'); return o.d === day() ? +o.s || 0 : 0; } catch (x) { return 0; } };
+  const addDaily = (k, v) => { try { localStorage.setItem(k, JSON.stringify({ d: day(), s: daily(k) + v })); } catch (x) {} };
+  const userLimits = () => { try { return JSON.parse(localStorage.getItem('jc_limits') || '{}') || {}; } catch (x) { return {}; } };
+  const HT_PHONE = /^(\+?509)?\s?[2-5]\d{3}\s?\d{4}$/;
+  const val = (f, id) => { const el = f.querySelector('#' + id); return el ? el.value.trim() : ''; };
+  function applyForm(kind, f) {
+    if (kind === 'deposit') {
+      const a = U.parse(val(f, 'dpA')), lim = +userLimits().dep || 0;
+      if (a < 100) return 'Depo minimòm : 100 G.';
+      if (a > 250000) return 'Depo maksimòm : 250 000 G.';
+      if (lim && daily('jc_dep') + a > lim) return `Limit depo ou a se ${W.fmt(lim)} pa jou (deja ${W.fmt(daily('jc_dep'))}).`;
+      addDaily('jc_dep', a); W.credit(a); return '';
+    }
+    if (kind === 'withdraw') {
+      const a = U.parse(val(f, 'wdA'));
+      if (a < 500) return 'Retrè minimòm : 500 G.';
+      if (daily('jc_wd') + a > 100000) return 'Maksimòm 100 000 G pa jou.';
+      if (a > W.get()) return 'Solde ensifizan.';
+      if (!HT_PHONE.test(val(f, 'wdN')) && !/^[\w-]{6,}$/.test(val(f, 'wdN'))) return 'Nimewo kont oswa telefòn pa valid.';
+      if (localStorage.getItem('jc_kyc') !== 'ok') return 'Kont ou dwe verifye (KYC) anvan premye retrè a.';
+      W.debit(a); addDaily('jc_wd', a); return '';
+    }
+    if (kind === 'limits') {
+      const d = U.parse(val(f, 'lmD')), p = U.parse(val(f, 'lmP'));
+      if (val(f, 'lmD') && d < 100) return 'Limit depo a dwe omwen 100 G.';
+      if (val(f, 'lmP') && p < 100) return 'Limit pèt la dwe omwen 100 G.';
+      const cur = userLimits(), next = { dep: d || 0, loss: p || 0, time: val(f, 'lmT') };
+      // Baisser une limite : immédiat. La monter : effective dans 24 h (règle annoncée).
+      if (cur.dep && next.dep > cur.dep) { next.pendingDep = next.dep; next.dep = cur.dep; next.at = Date.now() + 864e5; }
+      try { localStorage.setItem('jc_limits', JSON.stringify(next)); } catch (x) {}
+      return '';
+    }
+    if (kind === 'register') {
+      if (!HT_PHONE.test(val(f, 'rgT'))) return 'Nimewo telefòn ayisyen pa valid (+509 XXXX XXXX).';
+      if (val(f, 'rgP').length < 8) return 'Modpas la dwe gen 8 karaktè minimòm.';
+      return '';
+    }
+    if (kind === 'betcode') {
+      const items = window.JC_BETS.loadCode(val(f, 'bcI'));
+      if (!items) return 'Betcode sa a pa jwenn.';
+      S.load(items); return '';
+    }
+    return '';
+  }
+
   // Soumissions de démonstration
   document.addEventListener('submit', e => {
     const f = e.target.closest('form[data-demo]'); if (!f) return;
     e.preventDefault();
     const kind = f.dataset.demo;
+    const err = applyForm(kind, f);
+    if (err) { toast('err', 'Pa valid', err, 5000); return; }
     const btn = f.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> …'; }
     setTimeout(() => {
@@ -168,7 +219,7 @@
       const msg = {
         login:    ['Byenveni!',    'Koneksyon demo — konekte bak-end ou an pou otantifikasyon reyèl.'],
         register: ['Kont kreye',   'Enskripsyon demo — pwochen etap : verifikasyon nimewo pa SMS.'],
-        deposit:  ['Depo an kou',  'Redireksyon demo vè founisè peman an.'],
+        deposit:  ['Depo demo',    'Montan an ajoute nan solde demo a. An pwodiksyon : redireksyon vè founisè peman an.'],
         withdraw: ['Retrè mande',  'Demann retrè a nan tretman — jiska 24 è.'],
         profile:  ['Pwofil ajou',  'Chanjman yo anrejistre.'],
         password: ['Modpas chanje','Sèvi ak nouvo modpas la pwochen fwa ou konekte.'],
@@ -266,12 +317,13 @@
         </div>
       </div>`).join('');
   }
+  // Montants d'illustration (mode démo) : en production, lus depuis le serveur.
   setInterval(() => {
     const w = $('#jackpots'); if (!w || document.hidden) return;
     D.jackpots.forEach((j, k) => {
-      j.mega += Math.floor(Math.random() * 900) + 120;
-      j.major += Math.floor(Math.random() * 240) + 30;
-      j.minor += Math.floor(Math.random() * 40) + 4;
+      j.mega += window.JC_RNG.int(900) + 120;
+      j.major += window.JC_RNG.int(240) + 30;
+      j.minor += window.JC_RNG.int(40) + 4;
       ['mega', 'major', 'minor'].forEach(t => {
         const el = w.querySelector(`[data-jp="${k}-${t}"]`);
         if (el) el.textContent = 'G ' + fmt(j[t]);
@@ -316,9 +368,9 @@
   function updMulti(k, w) {
     const inp = w.querySelector(`[data-mstake="${k}"]`);
     const tot = D.multis[k].legs.reduce((p, l) => p * l.o, 1);
-    const v = parseFloat(inp.value.replace(/\s/g, '')) || 0;
+    const v = window.JC_UTIL.parse(inp.value);
     w.querySelector(`[data-mwin="${k}"]`).textContent =
-      new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(v * tot) + ' G';
+      new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(Math.min(v * tot, window.JC_LIMITS.MAX_WIN)) + ' G';
   }
   document.addEventListener('input', e => {
     if (e.target.dataset && e.target.dataset.mstake !== undefined) updMulti(e.target.dataset.mstake, $('#multis'));
@@ -326,11 +378,14 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-mmax],[data-mcode],[data-mplay]'); if (!b) return;
     const w = $('#multis');
-    if (b.dataset.mmax !== undefined) { w.querySelector(`[data-mstake="${b.dataset.mmax}"]`).value = '5000'; updMulti(b.dataset.mmax, w); }
+    if (b.dataset.mmax !== undefined) { w.querySelector(`[data-mstake="${b.dataset.mmax}"]`).value = String(Math.floor(Math.min(window.JC_WALLET.get(), window.JC_LIMITS.SPORT_MAX))); updMulti(b.dataset.mmax, w); }
     if (b.dataset.mcode !== undefined) {
-      const code = 'JWC-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const mm = D.multis[b.dataset.mcode];
+      const code = window.JC_BETS.saveCode(mm.legs.map((l, n) => ({
+        key: 'multi' + b.dataset.mcode + '-' + n, matchId: 'mm' + b.dataset.mcode + n,
+        league: mm.title, match: l.m, pick: l.p, market: 'Miltip jounen an', odd: l.o, time: l.t })));
       navigator.clipboard?.writeText(code).catch(() => {});
-      toast('ok', 'Betcode jenere', `Kòd : ${code} — kopye nan presse-papye a.`);
+      toast('ok', 'Betcode jenere', `Kòd : ${code} — kopye. Antre l nan « Jwenn Betcode » pou chaje koupon an.`);
     }
     if (b.dataset.mplay !== undefined) {
       const m = D.multis[b.dataset.mplay];
@@ -340,6 +395,8 @@
         league: m.title, match: l.m, pick: l.p, market: 'Miltip jounen an', odd: l.o, time: l.t
       }));
       S.setMode('multi');
+      const ms = $('#multis') && $('#multis').querySelector(`[data-mstake="${b.dataset.mplay}"]`);
+      if (ms && ms.value.trim()) S.setStake(ms.value.trim());
       toast('ok', 'Koupon ranpli', `${m.legs.length} seleksyon ajoute nan koupon ou.`);
       openSheetIfMobile();
     }
@@ -396,7 +453,7 @@
             <div><h3>${g.name}</h3><p>${g.desc}</p></div></div>
           <div class="bgame-stat">
             <div class="bgame-mult" data-mult="${g.id}">${g.mult}<small>${/^x/.test(g.mult) ? '' : '×'}</small></div>
-            <div class="bgame-live"><b>${fmt(g.players)}</b>jwè an dirèk</div>
+            <div class="bgame-live"><b>${fmt(g.players)}</b>jwè (demo)</div>
           </div>
         </div>
         <button class="btn btn-gold btn-block" data-play="${g.name}" data-gameid="${g.id}">
@@ -453,7 +510,7 @@
   function renderTicker() {
     const t = $('#ticker'); if (!t) return;
     const line = D.winners.map(w => `<span><i class="fa-solid fa-trophy text-gold"></i> <b>${w.u}</b> genyen <b>${w.a}</b> sou ${w.g}</span>`).join('');
-    t.innerHTML = `<div class="ticker-track">${line}${line}</div>`;
+    t.innerHTML = `<span class="demo-tag">Egzanp demo</span><div class="ticker-track">${line}${line}</div>`;
   }
 
   /* ================= COUPON ================= */
@@ -468,27 +525,39 @@
     S.bind(slipRoot, {
       toast,
       closeSheet: () => closeSheet(),
-      place(snap) {
+      place() {
+        const r = S.place(currentOdd);
+        if (!r.ok) { toast('err', r.title, r.msg, 5000); return; }
+        const b = r.bet;
         toast('ok', 'Paryaj anrejistre',
-          `${snap.items.length} seleksyon · kòt ${snap.odds.toFixed(2)} · gany potansyèl ${S.fmt(snap.win)} G`, 5000);
-        S.clear(); closeSheet();
+          `${b.id} · ${b.items.length} seleksyon · mize ${S.fmt(b.stake)} G · gany potansyèl ${S.fmt(b.win)} G`
+          + (r.repriced ? ' · kòt mete ajou' : ''), 6000);
+        closeSheet();
       }
     });
     S.onChange(paintSlip);
   }
 
+  /** Cote actuellement affichée pour une sélection (null si hors écran). */
+  function currentOdd(key) {
+    const el = document.querySelector(`[data-odd][data-key="${CSS.escape(key)}"]`);
+    return el ? parseFloat(el.dataset.value) : null;
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-odd]'); if (!b) return;
     e.preventDefault();
-    const added = S.toggle({
+    const sel = {
       key: b.dataset.key, matchId: b.dataset.match, league: b.dataset.league,
       match: b.dataset.title, pick: b.dataset.pick, market: b.dataset.market,
       odd: parseFloat(b.dataset.value), time: b.dataset.time
-    });
-    if (added && S.state.quickBet) {
-      toast('ok', 'QuickBet', `Paryaj enstantane sou ${b.dataset.title} (${b.dataset.pick}).`);
-      S.clear();
-    } else if (added) openSheetIfMobile();
+    };
+    if (S.state.quickBet && !S.has(sel.key)) {
+      const r = S.quick(sel, currentOdd);
+      if (r.ok) toast('ok', 'QuickBet', `${r.bet.id} · ${sel.match} (${sel.pick}) · mize ${S.fmt(r.bet.stake)} G`);
+      else toast('err', r.title, r.msg);
+      return;
+    }
+    if (S.toggle(sel)) openSheetIfMobile();
   });
 
   function openSheetIfMobile() { if (window.innerWidth <= 1180) openSheet(); }
@@ -504,6 +573,7 @@
     scrim.classList.remove('is-open'); document.body.style.overflow = '';
   }
   $('#slipFab')?.addEventListener('click', () => {
+    if (!slipCol) { location.href = 'sports.html'; return; }   // pages sans coupon (multi-pages)
     slipCol.classList.contains('mobile-open') ? closeSheet() : openSheet();
   });
 
@@ -537,7 +607,7 @@
     stage.innerHTML = `${IMG.img(meta ? IMG.ID.bgames[id] : IMG.tile(name.length), 760, 420, name, '', true)}
       <span class="wm-mark">JwètCash</span>
       <div class="gstage-in"><i class="fa-solid ${meta ? meta.icon : 'fa-gamepad'}"></i>
-        <b>${name}</b><span>Mòd demo · Provably Fair</span></div>`;
+        <b>${name}</b><span>Mòd demo · RNG kriptografik</span></div>`;
     openModal('mGame');
   });
 

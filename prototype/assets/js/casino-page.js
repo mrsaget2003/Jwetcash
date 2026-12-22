@@ -23,7 +23,7 @@
 
   function tile(g) {
     return `<a class="game media" style="--g:${g.g}" href="#" data-play="${g.name}" data-gameid="${g.id}"
-       aria-label="${g.name} — ${g.prov}, RTP ${g.rtp}%">
+       aria-label="${g.name} — ${g.prov}">
       ${IMG.img(IMG.tile(g.idx), 320, 240, g.name)}
       <span class="game-prov">${g.prov}</span>
       ${g.tag ? `<span class="game-tag badge ${g.tag === 'HOT' ? 'badge-coral' : 'badge-elec'}">${g.tag}</span>` : ''}
@@ -41,7 +41,7 @@
       <div class="cat-bar">
         <div class="cat-search">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="casQ" type="search" value="${state.q}" placeholder="Chèche yon jwèt oswa yon founisè" aria-label="Chèche yon jwèt">
+          <input id="casQ" type="search" value="${window.JC_UTIL.esc(state.q)}" placeholder="Chèche yon jwèt oswa yon founisè" aria-label="Chèche yon jwèt">
         </div>
         <label class="sel-box"><i class="fa-solid fa-filter"></i>
           <span class="sr">Founisè</span>

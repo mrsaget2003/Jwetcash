@@ -289,7 +289,7 @@
   if (MODE === 'live') {
     setInterval(() => {
       if (document.hidden) return;
-      const btns = $$('#sbMain .odd-wide:not(.is-sel)');
+      const btns = $$('#sbMain .odd-wide');   // les cotes déjà au coupon bougent aussi → revalidées au placement
       if (!btns.length) return;
       for (let k = 0; k < 3; k++) {
         const b = btns[Math.floor(Math.random() * btns.length)];

@@ -16,18 +16,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ---------- Portefeuille de démonstration ---------- */
-  const W = {
-    get() {
-      let v;
-      try { v = parseFloat(localStorage.getItem('jc_demo_bal')); } catch (e) {}
-      return Number.isFinite(v) ? v : 5000;
-    },
-    set(v) {
-      const n = Number.isFinite(v) ? Math.max(0, v) : 5000;
-      try { localStorage.setItem('jc_demo_bal', String(n)); } catch (e) {}
-      paintBal();
-    }
-  };
+  const W = window.JC_WALLET, L = window.JC_LIMITS, RNG = window.JC_RNG;
+  const rnd = () => RNG.float();
   function paintBal() { $$('[data-bal]').forEach(e => e.textContent = money(W.get())); }
 
   /* ---------- Historique partagé ---------- */
@@ -64,7 +54,7 @@
             <div class="gboard-in" id="gStage"></div>
           </div>
           <p class="hint rg-note"><i class="fa-solid fa-shield-halved"></i>
-            Mòd demo · Provably Fair · rezilta jenere lokalman. Pa gen lajan reyèl angaje.</p>
+            Mòd demo · rezilta jenere ak yon RNG kriptografik nan navigatè a · retou teyorik (RTP) 92–97 %. Pa gen lajan reyèl angaje.</p>
         </div>
         <aside class="g-panel">
           <div class="g-row"><span>Solde demo</span><b class="text-gold" data-bal>0 G</b></div>
@@ -101,16 +91,15 @@
   }
 
   function bet() {
-    const v = parseFloat(String(stake).replace(/\s/g, '')) || 0;
-    if (v < 25) { toast('err', 'Mize twò piti', 'Mize minimòm se 25 G.'); return 0; }
-    if (v > W.get()) { toast('err', 'Solde ensifizan', 'Remèt solde demo a oswa diminye mize a.'); return 0; }
-    W.set(W.get() - v);
+    const v = window.JC_UTIL.round2(window.JC_UTIL.parse(stake));
+    if (v < L.GAME_MIN) { toast('err', 'Mize twò piti', `Mize minimòm se ${L.GAME_MIN} G.`); return 0; }
+    if (v > L.GAME_MAX) { toast('err', 'Mize twò wo', `Mize maksimòm se ${money(L.GAME_MAX)}.`); return 0; }
+    if (!W.debit(v)) { toast('err', 'Solde ensifizan', 'Remèt solde demo a oswa diminye mize a.'); return 0; }
     return v;
   }
   function win(v, mult) {
-    const g = Number.isFinite(v * mult) ? v * mult : 0;
-    W.set(W.get() + g);
-    return g;
+    const g = Number.isFinite(v * mult) ? Math.min(v * mult, L.MAX_WIN) : 0;
+    return W.credit(g);
   }
 
   /* ================= AVYATÈ (crash) ================= */
@@ -191,9 +180,9 @@
       }
       placed = bet(); if (!placed) return;
       busy = true;
-      const r = Math.random();
-      crashAt = Math.max(1, +((0.97 / (1 - r)).toFixed(2)));
-      if (crashAt > 60) crashAt = 60;
+      // P(crash ≥ m) = 0.97 / m  →  RTP 97 % quel que soit le moment du cash-out
+      crashAt = Math.max(1, Math.floor(97 / (1 - rnd())) / 100);
+      if (crashAt > 10000) crashAt = 10000;
       live = true; t0 = 0; lab.classList.remove('crashed'); st.textContent = 'An vòl…';
       raf = requestAnimationFrame(tick);
     });
@@ -203,7 +192,7 @@
 
   /* ================= WOU CHANS ================= */
   RENDER.wheel = function () {
-    const SEG = [2, 0, 1.5, 5, 0, 2, 1.5, 10, 0, 1.5, 2, 0];
+    const SEG = [1.5, 0, 1.2, 2, 0, 1.2, 0, 4, 0, 1.5, 0, 0]; // RTP 95 %
     const COL = ['#1D4ED8', '#12325E', '#38BDF8', '#FFC300', '#12325E', '#1D4ED8', '#38BDF8', '#FF5E5B',
                  '#12325E', '#38BDF8', '#1D4ED8', '#12325E'];
     const n = SEG.length, a = 360 / n;
@@ -223,21 +212,21 @@
             const x = 100 + 68 * Math.cos(ang), y = 100 + 68 * Math.sin(ang);
             return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
               font-family="Poppins,sans-serif" font-size="13" font-weight="800"
-              fill="${v === 10 ? '#fff' : v === 5 ? '#0A1F44' : '#fff'}">${v ? v + '×' : '—'}</text>`;
+              fill="${i === 3 ? '#0A1F44' : '#fff'}">${v ? v + '×' : '—'}</text>`;
           }).join('')}
           <circle cx="100" cy="100" r="18" fill="#0A1F44" stroke="#FFC300" stroke-width="2"/>
         </svg>
       </div>`;
     $('#gControls').innerHTML = `
       <button class="btn btn-gold btn-block btn-lg" id="wGo"><i class="fa-solid fa-rotate"></i> Vire wou a</button>
-      <p class="hint g-note">Miltiplikatè: 1.5× · 2× · 5× · 10×. Segman « — » pa peye.</p>`;
+      <p class="hint g-note">Miltiplikatè: 1.2× · 1.5× · 2× · 4×. Segman « — » pa peye. RTP 95 %.</p>`;
     const svg = $('#wSvg'), go = $('#wGo');
     let rot = 0;
     go.addEventListener('click', () => {
       if (busy) return;
       const v = bet(); if (!v) return;
       busy = true; go.disabled = true;
-      const idx = Math.floor(Math.random() * n);
+      const idx = RNG.int(n);
       rot += 360 * 5 + (360 - (idx * a + a / 2));
       svg.style.transform = `rotate(${rot}deg)`;
       setTimeout(() => {
@@ -255,7 +244,9 @@
   RENDER.mines = function () {
     const N = 25, BOMBS = 3;
     let bombs = new Set(), found = 0, placed = 0, running = false;
-    const mult = () => +(1 + found * 0.38 + Math.pow(found, 1.6) * 0.09).toFixed(2);
+    // Multiplicateur équitable : 0.97 / P(survivre à `found` clics)  →  RTP 97 % constant
+    const mult = () => { let m = 0.97; for (let i = 0; i < found; i++) m *= (N - i) / (N - BOMBS - i);
+                         return found ? Math.floor(m * 100) / 100 : 1; };
 
     $('#gStage').innerHTML = `<div class="mines" id="mGrid" role="grid" aria-label="Griy min"></div>`;
     function paint() {
@@ -269,11 +260,11 @@
              <i class="fa-solid fa-hand"></i> Kach ${money(placed * mult())} (${mult()}×)</button>
            <p class="hint g-note">${found} dyaman jwenn · ${BOMBS} bonm kache.</p>`
         : `<button class="btn btn-gold btn-block btn-lg" id="mGo"><i class="fa-solid fa-play"></i> Kòmanse</button>
-           <p class="hint g-note">25 kazye, ${BOMBS} bonm. Chak dyaman monte miltiplikatè a.</p>`;
+           <p class="hint g-note">25 kazye, ${BOMBS} bonm. Chak dyaman monte miltiplikatè a. RTP 97 %.</p>`;
     }
     function start() {
       placed = bet(); if (!placed) return;
-      bombs = new Set(); while (bombs.size < BOMBS) bombs.add(Math.floor(Math.random() * N));
+      bombs = new Set(RNG.sample(N, BOMBS));
       found = 0; running = true; paint(); controls();
     }
     function stop(reveal) {
@@ -316,15 +307,15 @@
     $('#gControls').innerHTML = `
       <div class="stack-sm">
         <button class="btn btn-ghost btn-block" data-pick="under">Mwens pase 7 <span class="row-end text-gold">2.30×</span></button>
-        <button class="btn btn-ghost btn-block" data-pick="seven">Egzakteman 7 <span class="row-end text-gold">5.00×</span></button>
+        <button class="btn btn-ghost btn-block" data-pick="seven">Egzakteman 7 <span class="row-end text-gold">5.75×</span></button>
         <button class="btn btn-ghost btn-block" data-pick="over">Plis pase 7 <span class="row-end text-gold">2.30×</span></button>
       </div>
-      <p class="hint g-note">De dè, sòm 2 a 12. Rezilta enstantane.</p>`;
+      <p class="hint g-note">De dè, sòm 2 a 12. Rezilta enstantane. RTP 95.8 %.</p>`;
     function onClick(e) {
       const p = e.target.closest('[data-pick]'); if (!p || busy) return;
       const v = bet(); if (!v) return;
       busy = true;
-      const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6), s = a + b;
+      const a = 1 + RNG.int(6), b = 1 + RNG.int(6), s = a + b;
       const e1 = $('#d1'), e2 = $('#d2');
       e1.classList.add('roll'); e2.classList.add('roll');
       setTimeout(() => {
@@ -332,7 +323,7 @@
         e1.classList.remove('roll'); e2.classList.remove('roll');
         const k = p.dataset.pick;
         const ok = (k === 'under' && s < 7) || (k === 'over' && s > 7) || (k === 'seven' && s === 7);
-        const m = ok ? (k === 'seven' ? 5 : 2.3) : 0;
+        const m = ok ? (k === 'seven' ? 5.75 : 2.3) : 0;
         $('#dState').textContent = 'Sòm: ' + s;
         if (ok) { const g = win(v, m); toast('ok', 'Ou genyen!', `Sòm ${s} — ${money(g)}`); }
         else toast('err', 'Pèdi', `Sòm ${s}. Eseye ankò.`);
@@ -346,7 +337,15 @@
   /* ================= KENO 80 ================= */
   RENDER.keno = function () {
     const picks = new Set();
-    const PAY = { 0:0, 1:0, 2:1, 3:2, 4:5, 5:12, 6:40, 7:120, 8:500, 9:1000, 10:5000 };
+    // Table par nombre de numéros choisis (loi hypergéométrique 20/80) — RTP 92–95 %
+    const PAYS = {
+      1: { 1: 3.8 }, 2: { 1: 1.4, 2: 6.4 }, 3: { 2: 4.1, 3: 26 }, 4: { 2: 2, 3: 7.4, 4: 61 },
+      5: { 3: 5.5, 4: 25, 5: 270 }, 6: { 3: 2.9, 4: 9.9, 5: 59, 6: 750 },
+      7: { 4: 7.7, 5: 32, 6: 230, 7: 3590 }, 8: { 4: 4.3, 5: 14, 6: 74, 7: 630, 8: 11470 },
+      9: { 5: 11, 6: 46, 7: 280, 8: 2900, 9: 60980 },
+      10: { 5: 6.6, 6: 22, 7: 100, 8: 760, 9: 9140, 10: 224280 }
+    };
+    const payLine = () => picks.size ? Object.entries(PAYS[picks.size]).map(([h, m]) => `${h} frape ${m}×`).join(' · ') : '';
     $('#gStage').innerHTML = `<div class="keno-grid" id="kGrid" role="grid" aria-label="Griy keno"></div>`;
     function paint() {
       $('#kGrid').innerHTML = Array.from({ length: 80 }, (_, i) =>
@@ -361,7 +360,7 @@
           <i class="fa-solid fa-play"></i> Tire 20 nimewo</button>
         <button class="btn btn-ghost btn-block btn-sm" id="kRand">
           <i class="fa-solid fa-shuffle"></i> Chwazi pou mwen</button>
-        <p class="hint g-note">Chwazi jiska 10 nimewo. Plis ou frape, pi gwo gany lan.</p>`;
+        <p class="hint g-note">${picks.size ? 'Peman : ' + payLine() : 'Chwazi jiska 10 nimewo. Plis ou frape, pi gwo gany lan.'}</p>`;
     }
     function onClick(e) {
       const k = e.target.closest('[data-k]');
@@ -373,14 +372,14 @@
         paint(); return;
       }
       if (e.target.closest('#kRand')) {
-        picks.clear(); while (picks.size < 10) picks.add(1 + Math.floor(Math.random() * 80));
+        picks.clear(); RNG.sample(80, 10).forEach(x => picks.add(x + 1));
         paint(); return;
       }
       if (e.target.closest('#kGo')) {
         if (busy || !picks.size) return;
         const v = bet(); if (!v) return;
         busy = true;
-        const draw = new Set(); while (draw.size < 20) draw.add(1 + Math.floor(Math.random() * 80));
+        const draw = new Set(RNG.sample(80, 20).map(x => x + 1));
         $$('.keno').forEach(b => b.classList.remove('hit'));
         [...draw].forEach((num, i) => setTimeout(() => {
           const el = $(`[data-k="${num}"]`); if (el) el.classList.add('hit');
@@ -390,7 +389,7 @@
     }
     function finish(v, draw) {
       const hits = [...picks].filter(p => draw.has(p)).length;
-      const m = PAY[hits] || 0;
+      const m = (PAYS[picks.size] || {})[hits] || 0;
       if (m) { const g = win(v, m); toast('ok', `${hits} frape!`, `${m}× — ${money(g)}`); }
       else toast('err', `${hits} frape`, 'Pa gen gany fwa sa a.');
       pushHist(m); busy = false;
@@ -402,7 +401,7 @@
 
   /* ================= PLINKO ================= */
   RENDER.plinko = function () {
-    const SLOTS = [11, 4, 1.6, 1.1, 0.4, 1.1, 1.6, 4, 11];
+    const SLOTS = [10, 2.5, 1.2, 0.8, 0.4, 0.8, 1.2, 2.5, 10]; // RTP 95.6 %
     const ROWS = 8;
     let pegs = '';
     for (let r = 0; r < ROWS; r++) {
@@ -418,23 +417,23 @@
           <circle id="pBall" cx="150" cy="12" r="6" fill="#FFC300" opacity="0"/>
           ${SLOTS.map((m, i) => {
             const w = 300 / SLOTS.length, x = i * w;
-            const col = m >= 4 ? '#FFC300' : m >= 1.1 ? '#1D4ED8' : '#FF5E5B';
+            const col = m >= 2.5 ? '#FFC300' : m >= 1 ? '#1D4ED8' : '#FF5E5B';
             return `<rect x="${x + 1}" y="246" width="${w - 2}" height="26" rx="5" fill="${col}" opacity=".85"/>
               <text x="${x + w / 2}" y="263" text-anchor="middle" font-family="Poppins,sans-serif"
-                font-size="10" font-weight="800" fill="${m >= 4 ? '#0A1F44' : '#fff'}">${m}×</text>`;
+                font-size="10" font-weight="800" fill="${m >= 2.5 ? '#0A1F44' : '#fff'}">${m}×</text>`;
           }).join('')}
         </svg>
       </div>`;
     $('#gControls').innerHTML = `
       <button class="btn btn-gold btn-block btn-lg" id="pGo"><i class="fa-solid fa-circle-down"></i> Lage boul la</button>
-      <p class="hint g-note">8 ranje zepeng. Bò yo peye 11×, mitan an peye mwens.</p>`;
+      <p class="hint g-note">8 ranje zepeng. Bò yo peye 10×, mitan an peye mwens. RTP 95.6 %.</p>`;
     function onClick(e) {
       if (!e.target.closest('#pGo') || busy) return;
       const v = bet(); if (!v) return;
       busy = true;
       const ball = $('#pBall'); let col = 0;
       const path = [];
-      for (let r = 0; r < ROWS; r++) { col += Math.random() < .5 ? 0 : 1; path.push(col); }
+      for (let r = 0; r < ROWS; r++) { col += rnd() < .5 ? 0 : 1; path.push(col); }
       const slot = clamp(path[ROWS - 1], 0, SLOTS.length - 1);
       ball.setAttribute('opacity', '1');
       let step = 0;
@@ -469,7 +468,7 @@
              history.replaceState(null, '', '#' + cur.id); mount(); return; }
     const s = e.target.closest('[data-stake]');
     if (s) { stake = +s.dataset.stake; const i = $('#gStake'); if (i) i.value = stake; return; }
-    if (e.target.closest('[data-reset-bal]')) { W.set(5000); toast('ok', 'Solde demo', 'Remèt a 5 000 G.'); return; }
+    if (e.target.closest('[data-reset-bal]')) { W.reset(); toast('ok', 'Solde demo', 'Remèt a 5 000 G.'); return; }
   });
   root.addEventListener('input', e => { if (e.target.id === 'gStake') stake = e.target.value; });
 

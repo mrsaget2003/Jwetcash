@@ -678,6 +678,14 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);margin:0;font-weight:700;letter-spacing
 .ticker-track{display:flex;gap:28px;white-space:nowrap;animation:scrollx 26s linear infinite}
 @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker-track span b{color:var(--jc-gold)}
+/* Étiquette des données d'illustration (mode démo) */
+.demo-tag{flex:none;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;
+  font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  color:var(--jc-text-2);background:var(--jc-surface);border:1px solid rgba(255,255,255,.14);
+  position:relative;z-index:1}
+.ticker .demo-tag{box-shadow:8px 0 10px var(--jc-surface)}
+.sec-head .demo-tag{margin-left:8px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 .skel{background:linear-gradient(90deg,var(--jc-surface),var(--jc-surface-2),var(--jc-surface));
   background-size:200% 100%;animation:shimmer 1.4s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}

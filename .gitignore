@@ -10,3 +10,7 @@ coverage/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# Polices Font Awesome du prototype (nécessaires au build single-file)
+!prototype/assets/vendor/
+!prototype/assets/vendor/**

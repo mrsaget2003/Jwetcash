@@ -1,0 +1,7 @@
+/* Polices Inter (variable 400–700) + Poppins 600/700/800 — SIL Open Font License 1.1.
+   Auto-hébergées (sous-ensemble latin : couvre le kreyòl, le français et l'anglais)
+   pour ne contacter aucun serveur tiers avant le consentement. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(poppins-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(poppins-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(poppins-800-latin.woff2) format('woff2')}
