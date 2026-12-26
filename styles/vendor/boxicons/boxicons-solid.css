@@ -1,0 +1,20 @@
+/* Boxicons 2.1.4 (solid) — https://boxicons.com — icons CC BY 4.0, font SIL OFL 1.1, code MIT.
+   Sous-ensemble : seulement les icônes pleines utilisées par JwètCash. Font Awesome couvre le reste. */
+@font-face{font-family:'boxicons';font-weight:400;font-style:normal;font-display:block;src:url(boxicons.woff2) format('woff2')}
+.bx{font-family:'boxicons'!important;font-weight:400!important;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;display:inline-block;text-transform:none;speak:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.bx.bxs-home:before{content:"\ede7"}
+.bx.bxs-joystick:before{content:"\edf7"}
+.bx.bxs-gift:before{content:"\edd2"}
+.bx.bxs-plane-take-off:before{content:"\ee76"}
+.bx.bxs-bell:before{content:"\ecc9"}
+.bx.bxs-wallet:before{content:"\eefa"}
+.bx.bxs-trophy:before{content:"\eed7"}
+.bx.bxs-receipt:before{content:"\ee89"}
+.bx.bxs-diamond:before{content:"\ed79"}
+.bx.bxs-dice-5:before{content:"\ed7e"}
+.bx.bxs-coin-stack:before{content:"\ed54"}
+.bx.bxs-star:before{content:"\eeb8"}
+.bx.bxs-user-circle:before{content:"\eee5"}
+.bx.bxs-zap:before{content:"\ef09"}
+/* Boxicons dessine plus petit que Font Awesome dans le même carré : on aligne la taille optique */
+.bx:before{display:inline-block;transform:scale(1.22)}

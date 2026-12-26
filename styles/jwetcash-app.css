@@ -1,0 +1,485 @@
+/* ==========================================================================
+   JwètCash — Couche « app » (chargée en dernier)
+   Drapeaux ronds, continents, Konpetisyon popilè, logos de paiement,
+   langue [drapeau][code], et la mise en page :
+   ≥ 1024 px  site web (barre de navigation, colonne coupon, pied de page) ;
+   ≤ 1023 px  app (barre du haut compacte, onglets en bas, pas de pied de page).
+   ========================================================================== */
+
+/* ---------- Drapeaux ronds ---------- */
+.flag-r{display:block;flex-shrink:0;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.08);corner-shape:squircle}
+
+/* ---------- Langue : [drapeau][code] ---------- */
+.lang{gap:6px;padding:0 8px}
+#langFlag{display:flex}
+#langShort{font-size:13px;font-weight:600;color:var(--jc-text);letter-spacing:.02em}
+#langPanel button{display:flex;align-items:center;gap:10px}
+#langPanel .lang-name{flex:1}
+#langPanel .lang-code{font-size:11px;font-weight:600;color:var(--jc-text-3)}
+#langPanel .tick{margin-left:4px}
+.chip-lang{gap:6px;padding:0 12px 0 6px;font-weight:600}
+
+/* ---------- Barre latérale : continents ---------- */
+.side-sub.is-open{max-height:1400px}
+.side-cont{display:flex;align-items:center;gap:8px;padding:12px 12px 6px 14px;font-size:11px;font-weight:600;
+  color:var(--jc-text-3);text-transform:none}
+.side-cont .n{margin-left:auto;font-size:11px;font-weight:500}
+.side-sub a.lg{gap:8px;padding-left:22px}
+.side-sub a.lg .flag-r{width:16px;height:16px}
+
+/* ---------- Tableau : un bloc par continent ---------- */
+.cont + .cont{margin-top:24px}
+.cont-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16px;font-weight:600;color:var(--jc-text)}
+.cont-head .n{display:inline-grid;place-items:center;min-width:24px;height:20px;padding:0 6px;border-radius:var(--r-pill);
+  background:var(--jc-surface);font-size:11px;font-weight:600;color:var(--jc-text-2);font-variant-numeric:tabular-nums;corner-shape:squircle}
+.bt-lgname .flag-r{width:18px;height:18px}
+.lg-chips .chip{gap:6px;padding-left:6px}
+
+/* ---------- Konpetisyon popilè : l'écusson EST le bouton ----------
+   Pas de carte autour : l'image détourée porte déjà son cadre. Nom en légende
+   discrète dessous (les écussons n'écrivent pas le nom du championnat). */
+.comps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 16px}
+.comp{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--jc-text-2);
+  -webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out,ease-out)}
+.comp img{display:block;width:100%;height:auto;aspect-ratio:840 / 474;object-fit:contain;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));transition:transform 200ms var(--ease-out,ease-out),filter 200ms ease}
+.comp-ph{display:grid;place-items:center;width:100%;aspect-ratio:840 / 474;color:var(--jc-text-3);font-size:34px}
+.comp-name{font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.comp:active{transform:scale(.96)}
+.comp:focus-visible{outline:2px solid var(--jc-link);outline-offset:4px;border-radius:var(--r-md);corner-shape:squircle}
+
+/* ---------- Jeux rapides : l'image est le bouton, le nom et le RTP posés dessus ---------- */
+.gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gbtn{position:relative;display:block;overflow:hidden;border-radius:var(--r-lg);corner-shape:squircle;
+  background:var(--jc-surface);text-decoration:none;color:var(--jc-text);
+  transition:transform 120ms var(--ease-out),box-shadow 150ms ease}
+.gbtn img{display:block;width:100%;height:auto;aspect-ratio:840 / 512;object-fit:cover}
+.gb-ph{display:grid;place-items:center;width:100%;aspect-ratio:840 / 512;color:var(--jc-text-3);font-size:40px;
+  background:var(--jc-bg-2)}
+.gb-ph .gl-avyate{width:2em;height:1em}
+.gb-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:28px 14px 12px;background:linear-gradient(to top,rgba(11,16,22,.92) 32%,rgba(11,16,22,.6) 62%,transparent)}
+.gb-bar b{font-family:var(--f-head);font-weight:600;font-size:16px;color:#fff;letter-spacing:-.01em}
+.gb-bar small{flex:none;font-size:12px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.gbtn:active{transform:scale(.98)}
+.gbtn:focus-visible{outline:2px solid var(--jc-link);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .gbtn:hover{box-shadow:0 10px 26px rgba(0,0,0,.38)}
+  .gbtn:hover img{transform:scale(1.03)}
+  .gbtn img{transition:transform 300ms var(--ease-out)}
+}
+@media (max-width:720px){
+  .gbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gbtns .gbtn:first-child{grid-column:1/-1}
+  .gb-bar{padding:22px 12px 10px}
+  .gb-bar b{font-size:15px}
+  /* Deux colonnes : le nom sur sa ligne, le RTP dessous — jamais l'un sur l'autre. */
+  .gbtns .gbtn:not(:first-child) .gb-bar{display:grid;gap:2px}
+  .gbtns .gbtn:not(:first-child) .gb-bar small{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){ .gbtn,.gbtn img{transition:none} }
+@media (hover:hover) and (pointer:fine){
+  .comp:hover{color:var(--jc-text)}
+  .comp:hover img{transform:translateY(-2px) scale(1.03);filter:drop-shadow(0 10px 14px rgba(0,0,0,.34))}
+}
+:root[data-theme="light"] .comp img{filter:drop-shadow(0 6px 10px rgba(19,26,34,.18))}
+@media (max-width:1340px){ .comps{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:1023px){
+  .comps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 calc(-1 * var(--gut));padding:4px var(--gut) 8px}
+  .comps::-webkit-scrollbar{display:none}
+  .comp{flex:0 0 40%;scroll-snap-align:start}
+}
+@media (max-width:520px){ .comp{flex-basis:46%} }
+
+/* ---------- Logos de paiement ---------- */
+.foot-pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none}
+.foot-pay li.pay{display:flex;align-items:center;justify-content:center;height:40px;padding:0 12px;border-radius:var(--r-md);corner-shape:squircle;
+  background:var(--jc-surface);border:0;overflow:hidden}
+.foot-pay li.pay img{display:block;height:34px;width:auto}
+.foot-pay li.pay-dark{padding:0 8px}
+.foot-pay li.pay-light{background:#F4F6FA;padding:0 8px}
+.foot-pay li.pay-light img{height:28px}
+.foot-pay li.pay-fill{padding:0}
+.foot-pay li.pay-fill img{height:40px}
+
+/* ---------- Tiroir : pied de page de l'app ---------- */
+.drawer-foot .drawer-pay{margin:0 0 12px;padding:0}
+.drawer-foot .drawer-pay li.pay{height:32px;padding:0 8px}
+.drawer-foot .drawer-pay li.pay img{height:18px}
+.drawer-foot .drawer-pay li.pay-light img{height:24px}
+.drawer-foot .drawer-pay li.pay-fill{padding:0}
+.drawer-foot .drawer-pay li.pay-fill img{height:32px}
+.drawer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;color:var(--jc-text-3)}
+.drawer-legal .age{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--jc-line-strong,rgba(255,255,255,.2));font-size:10px;font-weight:600;color:var(--jc-text-2);corner-shape:squircle}
+
+/* ---------- Site web : navigation serrée entre 1024 et 1279 px ---------- */
+@media (min-width:1024px) and (max-width:1279px){
+  .mainnav .nav-item > i{display:none}
+  .mainnav .nav-item{padding-left:10px;padding-right:10px}
+  .topbar-in{gap:12px}
+  .balance small{display:none}
+}
+
+/* ==========================================================================
+   App mobile (≤ 1023 px)
+   ========================================================================== */
+@media (max-width:1023px){
+  /* Barre du haut : menu · marque · langue · actions, 56 px. */
+  .topbar-in{height:56px;gap:8px}
+  .topbar .logo .logo-full{display:none}
+  .topbar .logo .logo-mark{display:block;height:28px;width:auto}
+  .topbar-right{gap:8px}
+  .topbar .dropdown:has(.lang){display:block !important}
+  .topbar .lang{display:flex !important;height:40px;min-width:40px;padding:0 6px;justify-content:center}
+  .topbar .lang #langFlag{display:flex !important}
+  .topbar .lang #langShort,.topbar .lang .caret-xs{display:none !important}
+  .topbar .btn-sm{height:36px;padding:0 12px}
+  #burger{display:grid !important;place-items:center;width:40px;height:40px}
+
+  /* Pas de pied de page : ses liens vivent dans le tiroir. */
+  .footer{display:none}
+
+  /* Onglets du bas : zone sûre du téléphone. */
+  .tabbar{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+  /* Titres de page plus serrés, comme un écran d'app. */
+  .page-head{margin-top:12px;margin-bottom:12px}
+  .page-head h1{font-size:22px}
+}
+@media (max-width:520px){
+  .topbar .lang{min-width:36px;padding:0 4px}
+  .topbar .btn-sm{padding:0 10px;font-size:13px}
+}
+@media (max-width:359px){
+  .topbar .btn-ghost.guest-only{display:none}
+}
+
+/* ---------- Navigation : 4 entrées (Akèy · Espò · Dirèk · Jwèt) ---------- */
+.tabbar-inner{grid-template-columns:repeat(5,1fr)}
+.tab{position:relative}
+.tab-dot{position:absolute;top:9px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;
+  background:var(--jc-brand);box-shadow:0 0 0 2px var(--jc-bg)}
+.theme-btn i{font-size:15px}
+.drawer-langs .chip-lang i{font-size:13px}
+
+/* ==========================================================================
+   Thème clair — <html data-theme="light"> (lib/jc/theme.ts)
+   Le contenu passe en clair ; le chrome (barre du haut, tiroir, pied de page,
+   onglets) et les cartes sur image restent ardoise : le logo officiel et les
+   logos de paiement y gardent leur fond prévu.
+   ========================================================================== */
+.theme-swap,.theme-swap *,.theme-swap *::before,.theme-swap *::after{transition:none !important}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+  --color-text-primary:#131A22;
+  --color-text-secondary:#5A6678;
+  --jc-bg:#F3F5F8;
+  --jc-bg-2:#E8ECF1;
+  --jc-surface:#FFFFFF;
+  --jc-surface-2:#E1E8EE;
+  --jc-surface-3:#CFDAE3;
+  --jc-line:rgba(19,26,34,.10);
+  --jc-line-strong:rgba(19,26,34,.20);
+  --jc-brand:#1F7D76;
+  --jc-brand-hover:#19665F;
+  --jc-link:#0B6FA4;
+  --jc-link-hover:#095A86;
+  --jc-accent-ink:#C73C13;
+  --jc-text:#131A22;
+  --jc-text-2:#364252;
+  --jc-text-3:#5A6678;
+  --jc-hi:#131A22;
+  --sh-2:0 8px 24px rgba(19,26,34,.14);
+  --sh-3:0 8px 24px rgba(19,26,34,.14);
+  --glow-link:0 0 0 3px rgba(11,111,164,.25);
+}
+/* Chrome et cartes sur image : jetons sombres d'origine. */
+:root[data-theme="light"] :is(.topbar,.drawer,.footer,.tabbar,.rail,.banners,.promo,.md-head,.hero-card,.gboard){
+  color-scheme:dark;
+  --jc-bg:#131A22; --jc-bg-2:#0E141B; --jc-surface:#1B2A37; --jc-surface-2:#24465C; --jc-surface-3:#2B5470;
+  --jc-line:rgba(221,225,236,.09); --jc-line-strong:rgba(221,225,236,.18);
+  --jc-brand:#2E9C94; --jc-brand-hover:#257E77; --jc-link:#38BDF8; --jc-link-hover:#0EA5E9;
+  --jc-accent-ink:#E8491C; --jc-text:#DDE1EC; --jc-text-2:#B4BBCB; --jc-text-3:#9AA3B5; --jc-hi:#fff;
+  --color-text-primary:#DDE1EC; --color-text-secondary:#9AA3B5;
+  --sh-2:0 8px 24px rgba(0,0,0,.35); --sh-3:0 8px 24px rgba(0,0,0,.35);
+}
+/* Sur la sarcelle plus foncée du clair, le texte passe en blanc (contraste 4,9:1). */
+:root[data-theme="light"] :is(.badge-live,.chip.is-on,.slip-tab.is-on,.side-toggle button.is-on,.side-toggle a.is-on,
+  .lv-min,.pill.is-on,.pill.is-on i,.pill.is-live .n){color:#fff}
+:root[data-theme="light"] :is(.badge-live,.lv-min)::before,
+:root[data-theme="light"] .switch.is-on::after{background:#fff}
+:root[data-theme="light"] .pill.is-on .n{background:rgba(255,255,255,.22);color:#fff}
+/* Minute du direct dans une ligne de match : pas de pastille, donc texte sarcelle (pas blanc sur blanc). */
+:root[data-theme="light"] .bt-row .bt-when .lv-min{color:var(--jc-brand)}
+:root[data-theme="light"] .bt-row .bt-when .lv-min::before{background:var(--jc-brand)}
+:root[data-theme="light"] ::selection{color:#fff}
+/* Étiquettes d'état : teintes de la palette, foncées pour le fond clair. */
+:root[data-theme="light"] :is(.st-win,.tag-won,.tag-cashout){color:#17665F}
+:root[data-theme="light"] :is(.st-lose,.tag-lost,.g-lo){color:#A32D42}
+:root[data-theme="light"] .g-hi{color:#B8380F}
+:root[data-theme="light"] :is(.bal-card,.bon-card) small{color:var(--jc-text-3)}
+
+/* ---------- Colonnes collantes : le menu des sports et le coupon restent à l'écran ----------
+   Chaque colonne tient dans la hauteur de l'écran et défile seule si elle déborde. */
+@media (min-width:1024px){
+  .side-col.sticky-col{top:calc(var(--h-topbar) + var(--h-cat) + 16px);max-height:calc(100dvh - var(--h-topbar) - var(--h-cat) - 32px);
+    overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r-lg);corner-shape:squircle;
+    scrollbar-width:thin;scrollbar-color:var(--jc-surface-3) transparent}
+}
+@media (min-width:1181px){
+  .slip-col.sticky-col{top:calc(var(--h-topbar) + var(--h-cat) + 16px)}
+  .slip-col .slip{max-height:calc(100dvh - var(--h-topbar) - var(--h-cat) - 32px)}
+  .slip-list{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--jc-surface-3) transparent}
+}
+
+/* 5e entrée : Historique (bouton, pas un lien) */
+.nav-btn{background:none;border:0;font-family:inherit;cursor:pointer;position:relative}
+.nav-count{position:absolute;top:4px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;corner-shape:squircle;
+  background:var(--jc-accent);color:#131A22;font-size:10px;font-weight:600;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}
+.tab .nav-count{top:6px;right:auto;left:calc(50% + 6px)}
+
+/* ---------- Icônes maison (public/images/icons, PNG noir + alpha) ----------
+   Masque CSS : l'icône prend la couleur du texte (currentColor), donc l'état actif
+   (sarcelle), le survol et les thèmes clair / sombre sans fichier en plus.
+   Utilisation : <Ic n="jc-football" /> → <i class="gl gl-football">. */
+.gl{display:inline-block;flex:none;width:1.25em;height:1.25em;vertical-align:-.22em;background-color:currentColor;
+  -webkit-mask:var(--gl) center/contain no-repeat;mask:var(--gl) center/contain no-repeat}
+.gl-football{--gl:url(/images/icons/football.png)}
+.gl-table-tennis{--gl:url(/images/icons/table-tennis.png)}
+.gl-basketball{--gl:url(/images/icons/basketball.png)}
+.gl-esoccer{--gl:url(/images/icons/esoccer.png)}
+.gl-sports{--gl:url(/images/icons/sports.png)}
+.gl-live{--gl:url(/images/icons/live.png)}
+.gl-casino{--gl:url(/images/icons/casino.png)}
+.gl-virtual{--gl:url(/images/icons/virtual.png)}
+.gl-popular{--gl:url(/images/icons/popular.png)}
+.gl-history{--gl:url(/images/icons/history.png)}
+.gl-menu{--gl:url(/images/icons/menu.png)}
+.gl-avyate{--gl:url(/images/icons/avyate.png);width:2em;height:1em;vertical-align:-.15em}
+.nav-item .gl-live,.sec-head h2 .gl-live,.pill.is-live .gl-live{color:var(--jc-brand)}
+.lg-logo{background:#fff;object-fit:contain}
+
+/* ---------- Squircles (décision déc. 2026 : squircle, pas d'arrondi simple) ----------
+   border-radius donne la taille, corner-shape la courbe (ajouté à chaque arrondi de la charte).
+   Les objets ronds (drapeaux, avatars, pastilles, pilules en --r-pill) restent ronds.
+   Une courbe squircle paraît plus serrée : on agrandit les rayons quand elle est prise en charge.
+   Sans prise en charge, le navigateur garde l'arrondi simple : rien ne casse. */
+@supports (corner-shape: squircle){
+  :root{--r-xs:6px;--r-sm:7px;--r-md:14px;--r-lg:20px;--r-xl:26px}
+}
+
+/* ---------- Menu (tiroir ouvert depuis la barre du bas) ----------
+   Grille de tuiles [icône / nom] pour les sports et les jeux, puis les compétitions.
+   La barre du bas reste visible et au-dessus du voile : « Menu » referme le tiroir. */
+.dr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 16px}
+.dr-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;
+  border-radius:var(--r-md);corner-shape:squircle;background:var(--jc-surface);color:var(--jc-text);text-decoration:none;
+  font-size:12px;line-height:16px;font-weight:500;text-align:center;transition:transform 160ms var(--ease-out,ease-out),background-color 150ms ease}
+.dr-tile .gl{width:24px;height:24px;color:var(--jc-text-2)}
+.dr-tile .gl-avyate{width:40px;height:20px;margin:2px 0}
+.dr-tile.is-active{background:var(--jc-surface-2)}
+.dr-tile.is-active .gl,.dr-tile .gl-live{color:var(--jc-brand)}
+.dr-tile:active{transform:scale(.96)}
+.dr-n{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--jc-brand);
+  color:#0E141B;font-size:11px;line-height:18px;font-weight:600;corner-shape:squircle}
+@media (hover:hover) and (pointer:fine){ .dr-tile:hover{background:var(--jc-surface-2)} }
+.drawer a.dr .lg-logo,.drawer a.dr .flag-r{flex:none}
+@media (max-width:1023px){
+  .drawer{bottom:calc(62px + env(safe-area-inset-bottom))}
+  body:has(.drawer.is-open) .tabbar{z-index:320}
+}
+
+/* ---------- Bandeau flottant du coupon (≤ 1180 px) ----------
+   [nombre] Coupon · n sélections ........ Gain possible  1 250 G  ^
+   Remplace le bouton rond : on voit ce qu'on joue avant d'ouvrir la feuille. */
+.slip-fab.slip-bar{left:12px;right:12px;width:auto;max-width:560px;margin:0 auto;height:56px;padding:0 14px 0 8px;
+  border-radius:var(--r-lg);corner-shape:squircle;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;
+  font-size:14px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:sbIn 220ms var(--ease-out,ease-out)}
+.slip-bar .sb-n{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:var(--r-md);corner-shape:squircle;
+  background:rgb(14 20 27 / .22);font-weight:600;font-variant-numeric:tabular-nums}
+.slip-fab.slip-bar{place-items:center stretch}
+.slip-bar .sb-txt,.slip-bar .sb-win{display:grid;gap:1px;line-height:1.15;min-width:0}
+.slip-bar .sb-txt{text-align:left}
+.slip-bar .sb-txt b{font-weight:600}
+.slip-bar small{font-size:12px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip-bar .sb-win{text-align:right}
+.slip-bar .sb-win b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slip-bar .sb-caret{font-size:13px;opacity:.8;transition:transform 200ms var(--ease-out,ease-out)}
+.slip-bar[aria-expanded="true"] .sb-caret{transform:rotate(180deg)}
+.slip-bar:active{transform:scale(.98)}
+@keyframes sbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:1024px){ .slip-fab.slip-bar{bottom:16px} }
+@media (prefers-reduced-motion:reduce){ .slip-fab.slip-bar{animation:none} }
+/* Place réservée sous le contenu tant que le bandeau est là. */
+@media (max-width:1180px){ body:has(#slipFab) .page{padding-bottom:196px} }
+@media (min-width:1024px) and (max-width:1180px){ body:has(#slipFab) .page{padding-bottom:88px} }
+
+/* Barre de progression du bonus multiple : un palier à la fois. */
+.bonus-box .bonus-next{font-size:12px;color:var(--jc-text);margin:0 0 6px}
+.bonus-meter{height:4px;border-radius:999px;background:var(--jc-surface-2);overflow:hidden;margin-bottom:8px;corner-shape:squircle}
+.bonus-meter span{display:block;height:100%;background:var(--jc-accent);border-radius:inherit;transition:width 300ms var(--ease-out,ease-out);corner-shape:squircle}
+
+/* ==========================================================================
+   Catégories — bande du haut (bureau ≥ 1024 px) et tuiles d'accueil (mobile)
+   La barre du haut garde logo · recherche · actions ; la bande porte les
+   rubriques (icône + libellé), « Mes paris » et la langue à droite.
+   ========================================================================== */
+:root{--h-cat:0px}
+.catbar{display:none}
+.tb-search{display:none}
+@media (min-width:1024px){
+  :root{--h-cat:48px}
+  .catbar{display:block;background:var(--jc-bg-2);border-top:1px solid var(--jc-line)}
+  .catbar-in{display:flex;align-items:stretch;gap:16px;height:var(--h-cat);max-width:var(--max);margin:0 auto;
+    padding:0 max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left))}
+  .cat-list{display:flex;align-items:stretch;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .cat-list::-webkit-scrollbar{display:none}
+  .cat-right{display:flex;align-items:stretch;gap:4px;margin-left:auto;flex:none}
+  .cat-item{white-space:nowrap;flex:none}
+  .cat-item .gl,.cat-item > i{font-size:16px}
+  .cat-item .gl{width:18px;height:18px}
+  .cat-item .gl-avyate{width:32px;height:16px}
+  .cat-item.is-active .gl,.cat-item.is-active > i,.cat-item .gl-live{color:var(--jc-brand)}
+  .cat-right .lang-dd{display:flex;align-items:center}
+  .cat-right .lang{display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:var(--r-md);corner-shape:squircle}
+  .tb-lang{display:none !important}
+
+  /* Recherche toujours visible dans la barre du haut ; résultats en panneau sous le champ. */
+  .tb-search{display:block;position:relative;flex:1;max-width:420px}
+  .tb-search .searchbar{height:40px}
+  .tb-search .sresults{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:250;margin:0;padding:8px;
+    background:var(--jc-surface);border:1px solid var(--jc-line-strong);border-radius:var(--r-lg);corner-shape:squircle;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+  .tb-search:focus-within .sresults:not(:empty){display:block}
+}
+/* Entre 1024 et 1279 px : la bande garde les libellés, perd les icônes (même règle que la nav). */
+@media (min-width:1024px) and (max-width:1279px){
+  .cat-item{padding:0 9px}
+  .cat-item::after{left:9px;right:9px}
+}
+
+/* Tuiles d'accueil (mobile) : icône au-dessus du libellé, défilement et chevron. */
+.cat-strip{position:relative;margin-top:12px}
+.cs-track{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.cs-track::-webkit-scrollbar{display:none}
+.cat-strip.at-end .cs-track{-webkit-mask-image:none;mask-image:none}
+.cs-tile{position:relative;flex:none;width:88px;height:88px;display:grid;justify-items:center;align-content:center;gap:6px;
+  padding:0 6px;border-radius:var(--r-lg);corner-shape:squircle;background:var(--jc-surface);color:var(--jc-text-2);
+  text-decoration:none;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;
+  transition:transform 120ms var(--ease-out),background-color 150ms ease,color 150ms ease}
+.cs-ic{display:grid;place-items:center;height:24px;color:var(--jc-text)}
+.cs-ic .gl{width:24px;height:24px}
+.cs-ic .gl-avyate{width:44px;height:22px}
+.cs-ic > i{font-size:20px}
+.cs-tile.is-live .cs-ic{color:var(--jc-brand)}
+.cs-lb{font-size:12px;font-weight:500;line-height:1.25;text-align:center;max-width:100%;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-wrap:balance}
+.cs-n{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center;
+  border-radius:var(--r-pill);corner-shape:squircle;background:var(--jc-brand);color:#0E141B;font-size:11px;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.cs-tile:active{transform:scale(.96)}
+.cs-next{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;
+  border:0;border-radius:var(--r-md);corner-shape:squircle;background:var(--jc-surface-2);color:var(--jc-text);
+  box-shadow:0 6px 16px rgba(0,0,0,.3);transition:opacity 150ms ease,transform 120ms var(--ease-out)}
+.cs-next:active{transform:translateY(-50%) scale(.94)}
+.cat-strip.at-end .cs-next{opacity:0;pointer-events:none}
+:root[data-theme="light"] .cs-tile{background:var(--jc-surface);box-shadow:0 0 0 1px var(--jc-line)}
+:root[data-theme="light"] .cs-next{box-shadow:0 4px 12px rgba(19,26,34,.14)}
+@media (hover:hover) and (pointer:fine){
+  .cs-tile:hover{background:var(--jc-surface-2);color:var(--jc-text)}
+}
+@media (min-width:1024px){ .cat-strip{display:none} }
+@media (prefers-reduced-motion:reduce){ .cs-tile,.cs-next{transition:none} }
+
+/* ==========================================================================
+   FAQ : recherche, quatre groupes, réponses en accordéon
+   ========================================================================== */
+.faq{max-width:760px;margin:0 auto 40px}
+.faq-head{max-width:760px;margin-left:auto;margin-right:auto}
+.faq-search{margin-bottom:24px}
+.faq-search input{font-size:16px}
+.faq-group{margin-bottom:24px}
+.faq-group h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--f-head);font-weight:600;font-size:18px;color:var(--jc-text)}
+.faq-group h2 i,.faq-group h2 .gl{color:var(--jc-brand)}
+.faq-list{display:grid;gap:8px}
+.faq-item{background:var(--jc-surface);border-radius:var(--r-lg);corner-shape:squircle}
+.faq-item summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;cursor:pointer;list-style:none;
+  font-size:15px;font-weight:500;color:var(--jc-text);border-radius:inherit;corner-shape:squircle}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{flex:1;min-width:0}
+.faq-caret{flex:none;font-size:12px;color:var(--jc-text-3);transition:transform 200ms var(--ease-out)}
+.faq-item[open] .faq-caret{transform:rotate(180deg)}
+.faq-item p{margin:0;padding:0 16px 16px;font-size:14px;line-height:1.55;color:var(--jc-text-2);max-width:65ch;text-wrap:pretty}
+.faq-item summary:focus-visible{outline:2px solid var(--jc-link);outline-offset:2px}
+.tbd{padding:1px 6px;border-radius:var(--r-xs);corner-shape:squircle;background:color-mix(in oklab,var(--jc-accent) 22%,transparent);color:var(--jc-text)}
+.faq-help{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding:20px;
+  border-radius:var(--r-xl);corner-shape:squircle;background:var(--jc-bg-2);border:1px solid var(--jc-line)}
+.faq-help > div{display:grid;gap:4px;min-width:0}
+.faq-help b{font-family:var(--f-head);font-weight:600;font-size:16px;color:var(--jc-text)}
+.faq-help span{font-size:13px;color:var(--jc-text-3)}
+:root[data-theme="light"] .faq-item{box-shadow:0 0 0 1px var(--jc-line)}
+@media (hover:hover) and (pointer:fine){ .faq-item summary:hover{background:var(--jc-surface-2)} }
+@media (max-width:640px){ .faq-help .btn{width:100%} }
+@media (prefers-reduced-motion:reduce){ .faq-caret{transition:none} }
+
+/* ---------- Barre du bas : pastille sous l'icône active, libellé orange ----------
+   Plus de trait en haut. L'onglet actif = icône dans une pastille squircle teintée d'orange,
+   icône et libellé orange. Fond légèrement translucide : le contenu passe dessous. */
+.tab.is-active::before{content:none}
+.tab{align-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--jc-text-3);letter-spacing:0}
+.tab-ic{position:relative;display:grid;place-items:center;width:52px;height:30px;
+  border-radius:15px;corner-shape:squircle;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.tab .tab-ic i{font-size:20px}
+.tab.is-active,.tab.is-active i{color:var(--jc-accent-ink)}
+.tab.is-active .tab-ic{background:color-mix(in oklab,var(--jc-accent) 18%,transparent)}
+.tab-ic .tab-dot{top:3px;left:auto;right:9px}
+.tab-ic .nav-count{top:-3px;left:auto;right:4px}
+.tab.is-active .tab-dot{box-shadow:0 0 0 2px var(--jc-bg)}
+@media (max-width:1023px){
+  .tabbar{background:color-mix(in oklab,var(--jc-bg) 90%,transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+}
+@media (hover:hover) and (pointer:fine){ .tab:not(.is-active):hover .tab-ic{background:var(--jc-surface-2)} }
+@media (prefers-reduced-transparency:reduce){ .tabbar{background:var(--jc-bg);-webkit-backdrop-filter:none;backdrop-filter:none} }
+@media (prefers-reduced-motion:reduce){ .tab-ic{transition:none} }
+
+/* ---------- Connexion / inscription ----------
+   Les onglets sont le titre : deux mots en Poppins, l'actif en couleur de texte souligné de sarcelle,
+   comme la bande des catégories (même trait, même animation). Pas de boîte, pas de rail gris :
+   l'orange reste au seul bouton d'envoi. */
+.modal-head-seg{padding:8px 12px 0 20px;border-bottom:0;gap:8px}
+.seg{flex:1;display:flex;gap:24px}
+.seg button{position:relative;min-height:48px;padding:0;background:none;border:0;
+  font:600 18px/1 var(--f-head);letter-spacing:-.01em;color:var(--jc-text-3);cursor:pointer;transition:color .15s ease}
+.seg button::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;corner-shape:squircle;
+  background:var(--jc-brand);transform:scaleX(0);transition:transform 200ms var(--ease-out)}
+.seg button.is-on{color:var(--jc-text)}
+.seg button.is-on::after{transform:scaleX(1)}
+.seg button:focus-visible{outline:2px solid var(--jc-link);outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){ .seg button:not(.is-on):hover{color:var(--jc-text-2)} }
+@media (prefers-reduced-motion:reduce){ .seg button::after{transition:none} }
+.modal-head-seg .modal-x{margin-left:auto;width:40px;height:40px}
+.modal-head-seg + .modal-body{padding-top:16px}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.field-top label{margin-bottom:0}
+.field-top .link{font-size:12px;text-decoration:none}
+.field-top .link:hover{text-decoration:underline}
+.field .inp.has-eye{padding-right:44px}
+.field-ic .eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;
+  background:none;border:0;color:var(--jc-text-3);cursor:pointer;border-radius:8px;corner-shape:squircle}
+.field-ic .eye:hover{color:var(--jc-text)}
+.field-ic .eye i{font-size:14px}
+.link-btn{display:inline-flex;align-items:center;min-height:32px;margin:-6px 0 10px;font-size:13px;text-decoration:none}
+.link-btn:hover{text-decoration:underline}
+
+/* ---------- États vides : icône 3D (public/images/empty) ----------
+   Une seule icône par état, 96 px (48 px dans une ligne), au-dessus de la phrase qui dit quoi faire. */
+.empty-art{display:block;width:96px;height:96px;margin:0 auto 12px;object-fit:contain;user-select:none;pointer-events:none}
+.empty-art.is-sm{display:inline-block;width:48px;height:48px;margin:0;flex:none}
+.empty-line{gap:12px;padding:16px 20px}
+.slip-empty .empty-art{margin-bottom:12px}
+.slip-empty p b{display:inline-block;margin-bottom:2px;font-size:13px;color:var(--jc-text)}

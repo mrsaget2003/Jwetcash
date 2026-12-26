@@ -12,7 +12,7 @@ Lejand: `[ ]` pa kòmanse · `[~]` an kou · `[x]` fini
 
 ## Phase 1 — Frontend shell (Next.js 14 App Router)
 - [ ] Inisyalize Next.js 14 + Tailwind
-- [ ] Chaje fonts lokal: Nura (wordmark), DM Sans (UI), Poppins (fallback)
+- [ ] Chaje fonts lokal: DM Sans (UI, chif), Poppins SemiBold (tit) — logo = imaj ofisyèl `public/_logo/`
 - [ ] Design tokens (koulè, espasman, radius) dapre DESIGN
 - [ ] Layout prensipal: header, navigasyon, betslip
 - [ ] i18n 4 lang (pote soti nan prototip `jwetcash-final`)

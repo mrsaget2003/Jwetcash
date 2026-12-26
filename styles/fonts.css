@@ -1,0 +1,6 @@
+/* Polices officielles JwètCash (docs/JwetCash - VISUAL IDENTITY.md), servies depuis public/fonts.
+   DM Sans : interface et chiffres · Poppins SemiBold : titres et accroches. */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;
+  src:url("/fonts/DM_Sans/DMSans-VariableFont.woff2") format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;
+  src:url("/fonts/Poppins-Full-Version/Desktop Fonts/Poppins/Poppins-SemiBold.woff2") format('woff2')}

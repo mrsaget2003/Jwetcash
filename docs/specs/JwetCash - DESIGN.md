@@ -1,215 +1,135 @@
 # JwetCash DESIGN System
 
-Nov 26, 2026 . @Gardy
+Nov 26, 2026 . @Gardy · mis à jour déc. 2026 sur l'identité officielle
 
-Système de design extrait du prototype jwetcash-final.
+Traduction technique de `docs/JwetCash - VISUAL IDENTITY.md` et de `style.css` (source de vérité).
+L'implémentation de référence est l'app Next.js (`app/`, `components/jc/`, `lib/jc/`, `styles/`), servie par `npm run dev`.
 
 ## 1. Identité visuelle
 
-## 1. Identite visuelle
-
-JwetCash adopte un univers **sombre, premium et energique** — un bleu nuit profond comme fond, l'or comme couleur d'action, et le bleu electrique comme accent. Aucune teinte claire : tout le site est dark-mode natif.
+JwètCash a un univers **sombre, neutre et énergique** : un fond bleu-ardoise profond, l'orange
+pour l'action, la sarcelle pour la marque et le « en direct ». Le site est en mode sombre natif.
 
 **Logo :**
 
-- Marque : `JwetCash` — mot-valise kreyol (jwet = jeu) + Cash
-- Typographie logo : \*\*Nura Black 900\*\*, lettre-espacement -0.02em
-- Couleur : `Jwet` en blanc pur (#FFF) · `Cash` en or (#FFC300)
-- Sous-titre : `BETTING & GAMING` en bleu electrique (#38BDF8), 8.5px, lettrages 0.14em
-- Icone logo-mark : fond degrade bleu royal vers #0d2a63 (11px border-radius), point lumineux radial bleu electrique, icone FA en or
+- Toujours le fichier officiel de `public/_logo/` (marque « JC » + JwètCash), jamais recomposé en
+  texte ni recoloré hors des variantes fournies (accent, blanc, monochrome).
+- Barre du haut : `public/_logo/web/full-logo-accent-nav.png` (26 px de haut) ; mobile :
+  `logo-accent-nav.png`. Fond privilégié : `#131A22`.
 
-**Slogan prototype :** `Paryaj. Genyen. Jwi.` — 3 mots, 3 temps, en kreyo haitian
+**Slogan :** « Antre nan jwèt la. » — dans les contenus éditoriaux, jamais à la place du logo.
 
-**Positionnement :** plateforme locale premium, ni generique ni criarde — l'or signale les gains, le bleu profond inspire confiance, le corail alerte sans agresser.
-
-## 2. Palette de couleurs
+**Positionnement :** plateforme locale, simple et rapide, pensée pour le public haïtien ; on parie
+en gourdes, en kreyòl.
 
 ## 2. Palette de couleurs
 
-Toutes les couleurs sont definies en variables CSS globales sur `:root`. Aucune couleur codee en dur dans les composants — tout passe par les tokens ci-dessous.
+Toutes les couleurs sont des variables CSS sur `:root` (`style.css`, recopiées en tête de
+`styles/jwetcash.css`). Aucune couleur codée en dur dans les composants.
 
-&#91;embedded content: Palette complete JwetCash — 16 tokens CSS\]
+| Token officiel | Hex | Alias prototype | Rôle |
+| --- | --- | --- | --- |
+| `--color-bg-primary` | `#131A22` | `--jc-bg` | Fond principal, navigation (60 %) |
+| `--color-surface` | `#24465C` | `--jc-surface-2` | Surface officielle : cote au repos, survol (30 %) |
+| `--color-brand` | `#2E9C94` | `--jc-brand` | Marque, badge « an dirèk », état actif |
+| `--color-brand-hover` | `#257E77` | `--jc-brand-hover` | Survol / pressé de la marque |
+| `--color-link` | `#38BDF8` | `--jc-link` | Liens, focus clavier |
+| `--color-link-hover` | `#0EA5E9` | `--jc-link-hover` | Survol des liens |
+| `--color-accent` | `#E8491C` | `--jc-accent` | CTA, cote choisie, gains (10 %) |
+| `--color-accent-hover` | `#C73C13` | `--jc-accent-hover` | Survol / pressé des CTA |
+| `--color-alert` | `#C13A52` | `--jc-alert` | Alertes et urgences, avec parcimonie |
+| `--color-alert-hover` | `#A32D42` | `--jc-alert-hover` | Survol des alertes |
+| `--color-text-primary` | `#DDE1EC` | `--jc-text` | Titres et texte |
+| `--color-text-secondary` | `#9AA3B5` | `--jc-text-3` | Texte secondaire |
+
+Tons dérivés du prototype (mélanges des tokens officiels) :
+
+| Alias | Hex | Usage |
+| --- | --- | --- |
+| `--jc-bg-2` | `#0E141B` | Creux : champs, lignes de marché, pied de page |
+| `--jc-surface` | `#1B2A37` | Cartes et panneaux |
+| `--jc-surface-3` | `#2B5470` | Survol d'une cote, pressé |
+| `--jc-text-2` | `#B4BBCB` | Texte intermédiaire |
+| `--jc-on-accent` | `#131A22` | Texte sur orange (contraste 4,5:1) |
 
 ### Lignes directrices d'usage
 
 | Token | Usage principal | Interdit |
 | --- | --- | --- |
-| `--jc-bg` | Fond de page, body | Texte, icones |
-| `--jc-surface` | Cartes, modales, inputs | Fond de page |
-| `--jc-gold` | Boutons CTA, chips actifs, gains, logo | Texte long, fonds larges |
-| `--jc-on-gold` | Texte sur fond `--jc-gold` uniquement | Tout autre fond |
-| `--jc-electric` | Icones nav, liens, focus ring, accents | Boutons remplis |
-| `--jc-coral` | Badges LIVE, alertes urgentes, promos | Fonds larges |
-| `--jc-green` | Validation, statut gagne, badge live dot | — |
-| `--jc-primary` | Bouton primary, item actif nav, avatar | CTA principal |
+| Fond `#131A22` | Fond dominant de toutes les pages | Texte, icônes |
+| Accent orange | Boutons principaux, cote sélectionnée, gains | Fonds larges, texte long |
+| Sarcelle | Marque, « an dirèk », onglet ou puce actifs | Remplacer l'orange sur un CTA principal |
+| Bleu lien | Liens, focus | Mise en avant produit, boutons remplis |
+| Carmin | Erreurs, urgences ponctuelles | Décoration, fonds larges |
 
 ### Transparences
 
-- Separateur (bordure) : `rgba(199,215,238,.14)` — `--jc-line`
-- Separateur fort : `rgba(199,215,238,.28)` — `--jc-line-strong`
-- Overlay modal : `rgba(0,0,0,.72)` (non tokenise dans le prototype)
+- Séparateur : `rgba(221,225,236,.09)` — `--jc-line`
+- Séparateur fort : `rgba(221,225,236,.18)` — `--jc-line-strong`
+- Voile d'image : `rgba(19,26,34,.3 → .96)` (ardoise du fond)
 
 ## 3. Typographie
 
-## 3. Typographie
+Deux familles locales, servies depuis `public/fonts/` (aucun CDN).
 
-Trois familles locales — toutes disponibles dans `fonts.zip`. Aucun appel Google Fonts : chargement 100% local via `next/font/local`.
-
-| Role | Famille | Fichiers | Poids utilises |
+| Rôle | Famille | Fichier | Poids |
 | --- | --- | --- | --- |
-| **Wordmark / logo** | **Nura** | `Nura/Variable Font/Nura-NuraVAR.ttf` (variable) | Black (900), ExtraBold (800), Bold (700) |
-| **UI / interface** | **DM Sans** | `DM_Sans/DMSans-VariableFont.ttf` (variable) | Regular (400), Medium (500), SemiBold (600), Bold (700) |
-| **Fallback headings** | **Poppins** | `Poppins/Poppins-*.ttf` (statique) | SemiBold (600), Bold (700), Black (900) |
+| **Titres, accroches** | **Poppins** | `Poppins-Full-Version/Desktop Fonts/Poppins/Poppins-SemiBold.woff2` | SemiBold 600 |
+| **Interface, corps, chiffres** | **DM Sans** | `DM_Sans/DMSans-VariableFont.woff2` (variable) | Regular 400, Medium 500 (`b`, `strong` : 600) |
 
-### Affectation par element
+Le logo est une image : aucune police de wordmark n'est chargée.
 
-| Element | Famille | Poids | Taille | Notes |
+### Affectation par élément
+
+| Élément | Famille | Poids | Taille | Notes |
 | --- | --- | --- | --- | --- |
-| Wordmark `JwetCash` | Nura | Black 900 | 20px | `letter-spacing: -0.02em` |
-| Logo sous-titre `BETTING & GAMING` | DM Sans | SemiBold 600 | 8.5px | `letter-spacing: 0.14em`, uppercase |
-| H1 page | Nura | Bold 700 | \~28px | Titres heros et pages |
-| H2–H3 sections | DM Sans | Bold 700 | 20–17px | `letter-spacing: -0.01em` |
-| Navigation principale | DM Sans | SemiBold 600 | 13px | `letter-spacing: 0.01em` |
-| Boutons | DM Sans | SemiBold 600 | 13px |  |
-| Corps de texte | DM Sans | Regular 400 | 14px | `line-height: 1.45` |
-| Labels / chips | DM Sans | SemiBold 600 | 12px |  |
-| Badges | DM Sans | Bold 700 | 9.5px | Uppercase, `letter-spacing: 0.06em` |
-| Solde / cotes | DM Sans | Bold 700 | 13px | `font-variant-numeric: tabular-nums` |
-| Sous-labels / placeholders | DM Sans | Regular 400 | 10–11px | Couleur `--jc-text-3` |
+| H1 de page | Poppins | 600 | 28–32 px | `text-wrap: balance` |
+| H2–H3 de section | Poppins | 600 | 18–20 px | |
+| Accroche de bannière | Poppins | 600 | 17–26 px | |
+| Navigation | DM Sans | 500 | 14 px | |
+| Boutons | DM Sans | 500 | 14 px | |
+| Corps de texte | DM Sans | 400 | 14 px | `line-height: 1.5`, `text-wrap: pretty` |
+| Libellés, puces | DM Sans | 500 | 13 px | casse de phrase |
+| Badges | DM Sans | 500 | 11 px | casse de phrase, pas d'espacement large |
+| Cotes, scores, montants | DM Sans | 500 | 13–15 px | `font-variant-numeric: tabular-nums` |
+| Sous-libellés | DM Sans | 400 | 11–12 px | couleur `--color-text-secondary` |
 
-### Chargement Next.js (`app/layout.tsx`)
+### Règles d'application
 
-```typescript
-import localFont from 'next/font/local'
+- Rien de lisible sous 11 px. Échelle : 12 · 13 · 14 · 16 · 20 · 24 · 32.
+- La sélection change la couleur, jamais la graisse.
+- Sélection de texte : fond sarcelle, texte `#0E141B`.
 
-// Wordmark — Nura Variable
-const nura = localFont({
-  src: '../public/fonts/Nura/Variable Font/Nura-NuraVAR.ttf',
-  variable: '--font-nura',
-  display: 'swap',
-  weight: '100 900',
-})
+## 4. Espacement et layout
 
-// UI — DM Sans Variable
-const dmSans = localFont({
-  src: [
-    { path: '../public/fonts/DM_Sans/DMSans-VariableFont.ttf', style: 'normal' },
-    { path: '../public/fonts/DM_Sans/DMSans-Italic-VariableFont.ttf', style: 'italic' },
-  ],
-  variable: '--font-dm-sans',
-  display: 'swap',
-  weight: '100 900',
-})
-
-// Fallback headings — Poppins (statique, poids cles seulement)
-const poppins = localFont({
-  src: [
-    { path: '../public/fonts/Poppins/Poppins-SemiBold.ttf', weight: '600' },
-    { path: '../public/fonts/Poppins/Poppins-Bold.ttf',     weight: '700' },
-    { path: '../public/fonts/Poppins/Poppins-Black.ttf',    weight: '900' },
-  ],
-  variable: '--font-poppins',
-  display: 'swap',
-})
-
-// body className : `${nura.variable} ${dmSans.variable} ${poppins.variable}`
-```
-
-### Variables CSS a mettre a jour dans `globals.css`
-
-```css
-:root {
-  --f-wordmark: 'Nura', system-ui, sans-serif;    /* logo uniquement */
-  --f-head:     'DM Sans', system-ui, sans-serif; /* h2-h5, nav, boutons */
-  --f-body:     'DM Sans', system-ui, sans-serif; /* corps, labels, inputs */
-  --f-fallback: 'Poppins', system-ui, sans-serif; /* fallback optionnel */
-}
-```
-
-> **Note :** Nura est une police locale non-Google — elle ne sera jamais servie par un CDN externe. Tous les fichiers doivent etre places dans `public/fonts/` et commites dans le repo (ne pas les `.gitignore`).
-
-Trois familles, trois roles — le fichier `fonts.zip` fourni contient **DM Sans** en variable font (tous les poids). Poppins et Inter sont charges via Google Fonts.
-
-| Variable | Famille | Usage | Poids utilises |
-| --- | --- | --- | --- |
-| `--f-head` | **Poppins**, Montserrat, system-ui | Titres (h1–h5), logo, boutons, badges, navigation | 600, 700, 800 |
-| `--f-body` | **Inter**, system-ui, -apple-system, Segoe UI | Corps de texte, tableaux, inputs, cotes | 400, 500 |
-| *(local)* | **DM Sans** (variable) | Alternative body ou UI specifique | Variable 100–900 |
-
-### Echelle typographique
-
-| Role | Taille | Famille | Poids | Lettre-espacement |
-| --- | --- | --- | --- | --- |
-| Logo texte | 20px | Poppins | 800 | -0.02em |
-| Logo tag | 8.5px | Inter | 600 | 0.14em |
-| H1 page | \~28px | Poppins | 700 | -0.01em |
-| H2 section | \~20px | Poppins | 700 | -0.01em |
-| H3 | \~17px | Poppins | 700 | -0.01em |
-| Navigation | 13px | Poppins | 600 | 0.01em |
-| Corps | 14px | Inter | 400 | 0 |
-| Label / chip | 12px | Inter | 600 | 0 |
-| Badge | 9.5px | Poppins | 800 | 0.06em (uppercase) |
-| Sous-label | 10–11px | Inter | 400–500 | 0 |
-| Monospaced (solde) | 13px | Poppins | 700 | tabular-nums |
-
-### Regles d'application
-
-- `h1`–`h5` : toujours Poppins, `margin:0`, `font-weight:700`, `letter-spacing:-0.01em`
-- Boutons : Poppins 600, 13px, `letter-spacing:0.01em`
-- Chiffres solde/cotes : `font-variant-numeric: tabular-nums` pour eviter le saut de largeur
-- Selection de texte : fond `--jc-gold`, texte `--jc-on-gold`
-- Google Fonts import (Next.js) : `next/font/google` pour Poppins et Inter (zero layout shift)
-- DM Sans local : `next/font/local` depuis `public/fonts/DM_Sans/DMSans-VariableFont.ttf`
-
-## 4. Espacement et Layout
-
-## 4. Espacement et Layout
-
-### Variables de layout (prototype)
+### Variables de layout
 
 | Variable | Valeur | Usage |
 | --- | --- | --- |
-| `--gut` | 14px | Gutter horizontal, padding interne des pages |
-| `--max` | \~1 400px | Largeur max du container |
-| `--h-topbar` | 54px | Hauteur de la topbar |
-| `--h-nav` | 46px | Hauteur de la barre de navigation principale |
-| `--h-header` | 100px | Hauteur header total (topbar + nav) |
+| `--gut` | 16 px (14 px mobile) | Gouttière horizontale des pages |
+| `--max` | 1 440 px | Largeur max du contenu |
+| Barre du haut | 64 px | Une seule ligne : logo, navigation, actions |
+| Barre d'onglets mobile | 56 px + zone sûre | Akèy · Espò · Dirèk · Avyatè · Jwèt |
 
-### Breakpoints (Next.js / Tailwind)
+Grille de 4 px ; contrôles tactiles d'au moins 44 px.
 
-| Nom | Min-width | Usage |
-| --- | --- | --- |
-| `sm` | 640px | Fin du mobile-only |
-| `md` | 768px | Tablette — ajustements colonnes |
-| `lg` | 1024px | Apparition MainNav, betslip colonne droite |
-| `xl` | 1280px | Layout max confortable |
-| `2xl` | 1536px | Gestion du max-width container |
+### Points de rupture
+
+| Largeur | Comportement |
+| --- | --- |
+| < 520 px | Logo réduit à la marque « JC » |
+| < 880 px | Barre d'onglets fixe, coupon en feuille du bas |
+| ≥ 1 024 px | Coupon en colonne droite collante |
+| ≥ 1 440 px | Largeur max atteinte |
 
 ### Grille des pages
 
-**Mobile (< 1024px) :** 1 colonne, `padding:0 14px 90px` (90px = clearance TabBar fixe)
-
-**Desktop (>= 1024px) :** layout a 2–3 colonnes selon la page
-
 | Page | Colonnes desktop |
 | --- | --- |
-| Accueil | 1 colonne (hero full + sections scroll) |
-| Sports / Live | `1fr betslip(300px)` — colonne betslip sticky |
-| Games / Casino | `grid auto-fill` cartes jeux |
-| Promotions | `auto-fill minmax(280px,1fr)` |
-
-### Espacements internes standards
-
-| Element | Valeur |
-| --- | --- |
-| Gap entre sections de page | 24px |
-| Gap entre cartes | 14px (`--gut`) |
-| Padding interne carte | 14–16px |
-| Padding bouton standard | `0 16px`, hauteur 38px |
-| Padding bouton large | `0 24px`, hauteur 46px |
-| Padding bouton petit | `0 11px`, hauteur 30px |
-
-## 5. Composants UI
+| Akèy | Bannières + boutons image, puis `1fr 320px` (contenu, coupon) |
+| Espò / An dirèk | Barre latérale des ligues, marchés, coupon |
+| Jwèt rapid | Plateau de jeu `1fr 300px` (mises) |
+| Pwomosyon | `repeat(2, 1fr)`, une colonne sous 620 px |
 
 ## 5. Composants UI
 
@@ -217,248 +137,148 @@ Trois familles, trois roles — le fichier `fonts.zip` fourni contient **DM Sans
 
 | Classe | Fond | Texte | Usage |
 | --- | --- | --- | --- |
-| `.btn-gold` | `linear-gradient(180deg,#FFD24D,#FFC300)` | `--jc-on-gold` | CTA principal (Valide paryaj, Depo) |
-| `.btn-primary` | `--jc-primary` | `#fff` | Actions secondaires importantes |
-| `.btn-elec` | `--jc-electric` | `--jc-on-gold` | Accent special |
-| `.btn-coral` | `--jc-coral` | `#fff` | Alerte / action urgente |
-| `.btn-ghost` | `--jc-surface` | `--jc-text-2` | Actions tertiaires, annuler |
-| `.btn-outline` | transparent | `--jc-electric` | Contour electrique |
+| `.btn-accent` | `--jc-accent` | `#131A22` | CTA principal (Enskri, Fè yon depo, Parye) |
+| `.btn-brand` | `--jc-brand` | `#fff` | Action de marque secondaire |
+| `.btn-link` | `--jc-link` | `#131A22` | Action informative, rare |
+| `.btn-alert` | `--jc-alert` | `#fff` | Action d'alerte |
+| `.btn-ghost` | transparent, bord `--jc-line-strong` | `--jc-text` | Actions tertiaires (Konekte, Anile) |
+| `.btn-outline` | transparent, bord `--jc-link` | `--jc-link` | Contour |
 
-**Tailles :** `.btn-sm` (30px h) · standard (38px h) · `.btn-lg` (46px h) · tous en Poppins 600, `border-radius: --r-md`
+Tailles : `.btn-sm` 36 px · standard 40 px · `.btn-lg` 46 px ; 44 px minimum sur écran tactile.
+Appui : `scale(.97)` ; survol (variante `-hover`) seulement sous `(hover:hover) and (pointer:fine)` ;
+désactivé : opacité 0,45.
 
-**Etats :** `:hover` → glow ou background shift · `:disabled` → `opacity:0.45, cursor:not-allowed`
+### Puces et onglets
 
-### Chips (filtres et selections)
-
-- Hauteur : 28px · `border-radius: --r-pill` · font 12px
-- Repos : fond `--jc-surface`, bordure `--jc-line`, texte `--jc-text-2`
-- Actif (`.is-on`) : fond `--jc-gold`, texte `--jc-on-gold`, `font-weight:700`
-- Usage : filtres sport/ligue, methodes de paiement, selections de pari
+- Hauteur 36 px (44 px tactile), `--r-pill`, 13 px.
+- Repos : fond `--jc-surface`, texte `--jc-text-2`. Actif : fond sarcelle, texte `#0E141B`.
 
 ### Badges
 
-- Hauteur : 18px · `border-radius: --r-pill` · Poppins 800 · 9.5px · uppercase · `letter-spacing:0.06em`
-- Variantes : `.badge-gold` / `.badge-coral` / `.badge-elec` / `.badge-live` (avec point pulse)
+- 20 px, `--r-pill`, DM Sans 500 11 px, casse de phrase.
+- `.badge-accent`, `.badge-alert`, `.badge-link`, `.badge-live` (sarcelle ; le point ne bat que sur
+  la minute d'un match en cours).
 
-### Cartes
+### Cartes et marchés
 
-- Fond `--jc-surface` · bordure `--jc-line` · `border-radius: --r-lg (14px)`
-- Cartes evenements : equipes + heure + 3 boutons cotes · selection cote → `.is-on` or
-- Cartes jeux : image + nom + bouton Jwe · badge HOT/NOUVO en `.badge-coral`
+- Carte : fond `--jc-surface`, bord `--jc-line`, `--r-lg`.
+- Marché : compétition et heure, équipes, puis cotes 1 / X / 2. Les séparateurs sont réservés aux
+  listes de marchés et aux choix du coupon.
 
-### Inputs
+### Pastilles et tableau de paris (accueil, Espò, An dirèk)
 
-- Fond `--jc-bg-2` · bordure `--jc-line` · `border-radius: --r-md` · texte 14px Inter
-- Focus : `outline: 2px solid --jc-electric`, `outline-offset: 2px`
-- Placeholder : `--jc-text-3`
+- Catégories et sports : pastilles `.pill` (icône + libellé + compteur), actif en sarcelle.
+  Aucune image de catégorie ou de championnat : les images servent aux bannières promo seules.
+- Matchs : blocs de ligue `.bt` (une ligne de 52 px par match, colonnes de cotes alignées sur
+  l'en-tête), repliés par requêtes de conteneur à 860 / 660 / 460 px.
 
-### Cotes (odds buttons)
+### Champs
 
-- Bouton cote : fond `--jc-surface` · texte `--jc-text-2` en haut, valeur `--jc-gold` Poppins 700 en bas
-- Selectionne (`.is-on`) : fond `--jc-gold` · texte `--jc-on-gold` · `box-shadow: --glow-gold`
-- Flash de mise a jour (live) : animation `pulse` jaune
+- Fond `--jc-bg-2`, bord `--jc-line`, `--r-md`, 16 px sur mobile.
+- Focus : bord `--jc-link` + anneau `0 0 0 3px rgba(56,189,248,.28)`.
 
-### Notifications / Toasts
+### Cotes
 
-- Position : bas droite, `z-index` eleve
-- 3 types : `.ok` (vert) / `.err` (corail) / `.info` (electrique)
-- Duree : 3 600ms · animation slide-in depuis la droite · icone FontAwesome
+- Repos : fond `--jc-surface-2`, valeur DM Sans 500 tabulaire.
+- Sélectionnée : fond orange, texte `#131A22`. Hausse / baisse : petit triangle sarcelle / carmin.
 
-### Scrollbar custom
+### Toasts
 
-- Track : transparent
-- Thumb : `--jc-surface-3`, `border-radius: --r-pill`
-- Thumb hover : `--jc-primary`
+- Bas droite (bas centré sur mobile), entrée 220 ms ease-out, ton porté par l'icône.
 
-## 6. Tokens Radius Ombres Animations
+### Icônes
 
-## 6. Tokens — Radius, Ombres et Animations
+- Font Awesome 6 Free + Boxicons pleines (`bx bxs-…`), vendorisés. Aucun emoji.
 
-### Border-radius
+## 6. Tokens — rayons, ombres, mouvement
+
+### Rayons (`style.css`)
 
 | Token | Valeur | Usage |
 | --- | --- | --- |
-| `--r-xs` | 4px | Focus ring, petits elements |
-| `--r-sm` | 6px | Boutons sm, liens nav, items menu |
-| `--r-md` | 10px | Boutons standard, inputs, chips carrees, logo-mark |
-| `--r-lg` | 14px | Cartes, modales |
-| `--r-xl` | 20px | Hero slider, grandes cartes |
-| `--r-pill` | 999px | Chips filtres, badges, scrollbar thumb, balance bar |
+| `--radius-sm` / `--r-sm` | 4 px | Petits boutons, focus |
+| `--radius-md` / `--r-md` | 8 px | Boutons, champs |
+| `--radius-lg` / `--r-lg` | 12 px | Cartes, modales, boutons image |
+| `--radius-xl` / `--r-xl` | 16 px | Bannières |
+| `--r-pill` | 999 px | Puces, badges |
 
 ### Ombres
 
-| Token | Valeur | Usage |
-| --- | --- | --- |
-| `--sh-1` | `0 1px 2px rgba(0,0,0,.30)` | Elements legers |
-| `--sh-2` | `0 4px 14px rgba(0,0,0,.35)` | Cartes, dropdowns |
-| `--sh-3` | `0 12px 34px rgba(0,0,0,.45)` | Modales, panel compte |
-| `--glow-gold` | `0 0 0 1px rgba(255,195,0,.5), 0 0 18px rgba(255,195,0,.28)` | Bouton gold actif / cote selectionnee |
-| `--glow-elec` | `0 0 0 1px rgba(56,189,248,.5), 0 0 18px rgba(56,189,248,.25)` | Focus electrique, nav item actif |
+- Une seule ombre, pour ce qui flotte (menus, modales, coupon mobile) : `0 8px 24px rgba(0,0,0,.35)`.
+- Interdits : halos, lueurs, ombres colorées, grilles décoratives, filigranes, dégradés décoratifs.
 
-### Animations et transitions
+### Mouvement
 
-| Token | Valeur | Usage |
-| --- | --- | --- |
-| `--t-fast` | `.14s cubic-bezier(.4,0,.2,1)` | Hover rapide (boutons, chips) |
-| `--t` | `.22s ease` (implicite) | Transitions standard |
-| Hero slider | `transform .55s cubic-bezier(.65,0,.35,1)` | Slide fluide |
-| Toast | slide-in droite + fade-out | 3 600ms |
-| Badge LIVE dot | `pulse 1.4s infinite` | Point blanc clignotant |
-| Cote mise a jour | `flash-odds` | Background jaune 400ms |
-| Watermark bg | `url(SVG wmpat)` repete | Logo en filigrane 3.8% opacite |
-
-### Gradients principaux
-
-| Nom | Valeur |
+| Usage | Valeur |
 | --- | --- |
-| Topbar | `linear-gradient(180deg,#0C2550,#0A1F44)` |
-| Hero (bleu) | `radial-gradient(900px 420px at 12% 50%,rgba(29,78,216,.55),transparent 62%), radial-gradient(700px 380px at 88% 30%,rgba(56,189,248,.26),transparent 60%), linear-gradient(120deg,#07183A,#0E2A5C)` |
-| Hero (or) | Variante avec `rgba(255,195,0,.26)` |
-| Hero (corail) | Variante avec `rgba(255,94,91,.30)` |
-| Balance bar | `linear-gradient(135deg,#143A6E,#0E2A55)` |
-| Avatar | `linear-gradient(135deg,#1D4ED8,#38BDF8)` |
-| Grille hero | `linear-gradient(rgba(56,189,248,.055) 1px,transparent 1px)` (overlay) |
+| Survol, appui, couleur | 150 ms ease |
+| Menus, popovers | 150–250 ms ease-out |
+| Feuille du bas, toast | 220–300 ms `cubic-bezier(0.23, 1, 0.32, 1)` |
+| Bannières | glissement 450 ms ease-in-out, pause si l'onglet est caché |
 
-## 7. Implementation Next.js
+`prefers-reduced-motion` : plus de déplacement, seulement des fondus.
 
-## 7. Implementation Next.js
+## 7. Implémentation
 
-### Structure des fichiers design
+### Structure
 
+```text
+style.css, typography.css          # tokens officiels (source de vérité)
+app/
+├── layout.tsx                     # <html>, métadonnées, CSS, racine client sous <Suspense>
+├── page.tsx                       # Akèy
+├── sports/, live/, games/, promotions/page.tsx
+└── not-found.tsx
+components/jc/
+├── app.tsx                        # rendu navigateur (use(browser())), démarrage, shell commun
+├── ui.tsx                         # contexte UI : modales, toasts, tiroir, feuille coupon, compte
+├── shell.tsx                      # barre du haut, rail, tiroir, pied de page, onglets, toasts
+├── home, sports, games, promos, board, slip, account, modals, forms, promo .tsx
+lib/jc/                            # logique métier (TS) : core, wallet, sportsbook, engine, slip, session, i18n, search, boot
+styles/
+├── jwetcash.css                   # tokens --color-* recopiés + alias --jc-*
+├── jwetcash-brand.css             # couche de marque
+├── jwetcash-app.css               # drapeaux, continents, paiements, app mobile, thème clair
+├── fonts.css                      # DM Sans + Poppins SemiBold (public/fonts)
+└── vendor/                        # Font Awesome, Boxicons (woff2 seulement)
+public/fonts, public/images, public/_logo
 ```
-jwetcash-web/
-├── app/
-│   ├── globals.css         # Variables CSS :root (tokens JwetCash)
-│   └── layout.tsx          # Import fonts (next/font)
-├── public/
-│   └── fonts/
-│       └── DM_Sans/        # Fonts locales (du fonts.zip fourni)
-│           ├── DMSans-VariableFont.ttf
-│           └── DMSans-Italic-VariableFont.ttf
-└── tailwind.config.ts      # Tokens Tailwind depuis variables CSS
-```
 
-### globals.css — variables CSS completes
+### Tokens CSS
 
 ```css
 :root {
-  /* Fonds */
-  --jc-bg:          #0A1F44;
-  --jc-bg-2:        #081A39;
-  --jc-surface:     #12325E;
-  --jc-surface-2:   #173B6E;
-  --jc-surface-3:   #1E4782;
-  --jc-line:        rgba(199,215,238,.14);
-  --jc-line-strong: rgba(199,215,238,.28);
+  --color-bg-primary: #131A22;
+  --color-surface: #24465C;
+  --color-brand: #2E9C94;
+  --color-brand-hover: #257E77;
+  --color-link: #38BDF8;
+  --color-link-hover: #0EA5E9;
+  --color-accent: #E8491C;
+  --color-accent-hover: #C73C13;
+  --color-alert: #C13A52;
+  --color-alert-hover: #A32D42;
+  --color-text-primary: #DDE1EC;
+  --color-text-secondary: #9AA3B5;
 
-  /* Couleurs */
-  --jc-primary:     #1D4ED8;
-  --jc-primary-600: #1740B5;
-  --jc-electric:    #38BDF8;
-  --jc-gold:        #FFC300;
-  --jc-gold-600:    #E0A800;
-  --jc-coral:       #FF5E5B;
-  --jc-green:       #22C55E;
+  --font-heading: "Poppins", sans-serif;   /* SemiBold 600 */
+  --font-body: "DM Sans", sans-serif;      /* 400 / 500 */
 
-  /* Texte */
-  --jc-text:        #FFFFFF;
-  --jc-text-2:      #C7D7EE;
-  --jc-text-3:      #8BA3C7;
-  --jc-on-gold:     #0A1F44;
-
-  /* Radius */
-  --r-xs: 4px;  --r-sm: 6px;  --r-md: 10px;
-  --r-lg: 14px; --r-xl: 20px; --r-pill: 999px;
-
-  /* Ombres */
-  --sh-1: 0 1px 2px rgba(0,0,0,.30);
-  --sh-2: 0 4px 14px rgba(0,0,0,.35);
-  --sh-3: 0 12px 34px rgba(0,0,0,.45);
-  --glow-gold: 0 0 0 1px rgba(255,195,0,.5), 0 0 18px rgba(255,195,0,.28);
-  --glow-elec: 0 0 0 1px rgba(56,189,248,.5), 0 0 18px rgba(56,189,248,.25);
-
-  /* Transitions */
-  --t-fast: .14s cubic-bezier(.4,0,.2,1);
-
-  /* Typographie */
-  --f-wordmark: 'Nura', system-ui, sans-serif;   /* logo uniquement */
-  --f-ui:       'DM Sans', 'Poppins', system-ui, sans-serif;
-
-  /* Layout */
-  --gut: 14px;
-  --h-topbar: 54px;
-  --h-nav: 46px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 }
 ```
 
-### tailwind.config.ts — extension des tokens
+### Polices
 
-```typescript
-import type { Config } from 'tailwindcss'
-
-export default {
-  content: ['./app/**/*.{tsx,ts}', './components/**/*.{tsx,ts}'],
-  theme: {
-    extend: {
-      colors: {
-        bg:        'var(--jc-bg)',
-        'bg-2':    'var(--jc-bg-2)',
-        surface:   'var(--jc-surface)',
-        'surface-2':'var(--jc-surface-2)',
-        primary:   'var(--jc-primary)',
-        electric:  'var(--jc-electric)',
-        gold:      'var(--jc-gold)',
-        coral:     'var(--jc-coral)',
-        green:     'var(--jc-green)',
-        text:      'var(--jc-text)',
-        'text-2':  'var(--jc-text-2)',
-        'text-3':  'var(--jc-text-3)',
-        'on-gold': 'var(--jc-on-gold)',
-      },
-      borderRadius: {
-        xs: 'var(--r-xs)', sm: 'var(--r-sm)', md: 'var(--r-md)',
-        lg: 'var(--r-lg)', xl: 'var(--r-xl)', pill: 'var(--r-pill)',
-      },
-      boxShadow: {
-        1: 'var(--sh-1)', 2: 'var(--sh-2)', 3: 'var(--sh-3)',
-        'glow-gold': 'var(--glow-gold)', 'glow-elec': 'var(--glow-elec)',
-      },
-      fontFamily: {
-        head: 'var(--f-head)',
-        body: 'var(--f-body)',
-      },
-    },
-  },
-} satisfies Config
+```css
+@font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-display: swap;
+  src: url("/public/fonts/DM_Sans/DMSans-VariableFont.woff2") format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap;
+  src: url("/public/fonts/Poppins-Full-Version/Desktop Fonts/Poppins/Poppins-SemiBold.woff2") format('woff2'); }
 ```
 
-### Chargement des fonts (app/layout.tsx)
-
-```typescript
-import localFont from 'next/font/local'
-
-// Wordmark logo uniquement — display:block evite tout FOUT sur le logo
-const nura = localFont({
-  src: [
-    { path: '../public/fonts/Nura/TTF/Nura-Black.ttf', weight: '900' },
-    { path: '../public/fonts/Nura/TTF/Nura-ExtraBold.ttf', weight: '800' },
-  ],
-  variable: '--font-nura',
-  display: 'block',
-})
-
-// Toute l'UI via la variable font (un seul fichier = tous les poids 100-900)
-const dmSans = localFont({
-  src: '../public/fonts/DM_Sans/DMSans-VariableFont.ttf',
-  variable: '--font-dm-sans',
-  display: 'swap',
-})
-
-// body className : `${nura.variable} ${dmSans.variable}`
-// globals.css : --f-wordmark = var(--font-nura); --f-ui = var(--font-dm-sans)
-```
-
-```typescript
-// Voir section 3 ci-dessus pour le code complet next/font/local
-// body className : `${nura.variable} ${dmSans.variable} ${poppins.variable}`
-```
+Toute évolution de couleur, de police ou de forme se fait d'abord dans `style.css`, puis dans
+`docs/JwetCash - VISUAL IDENTITY.md`, puis ici.

@@ -11,6 +11,10 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# Polices Font Awesome du prototype (nécessaires au build single-file)
-!prototype/assets/vendor/
-!prototype/assets/vendor/**
+# Polices Font Awesome + Boxicons (styles/vendor) — le .gitignore global ignore tout dossier vendor/
+!styles/vendor/
+!styles/vendor/**
+
+# Recherche concurrence (captures de sites tiers) : locale, jamais publiée ni commitée
+public/images/_trash-source/
+docs/research/
