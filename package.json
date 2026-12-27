@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "skills": "node scripts/install-skills.mjs",
+    "skills:update": "node scripts/install-skills.mjs --force"
   },
   "dependencies": {
     "next": "^16.4.0",

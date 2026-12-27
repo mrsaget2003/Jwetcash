@@ -1,0 +1,17 @@
+{
+  "_comment": "Skills tiers installés depuis GitHub au démarrage de Claude Code (scripts/install-skills.mjs). Les skills du projet (jwetcash-ui*, saga-better-ui, master-design) sont versionnés dans .claude/skills/.",
+  "skills": [
+    { "name": "charles-unslop", "repo": "LemonFace0309/charles-skills", "path": "skills/design/charles-unslop" },
+    { "name": "charles-polish", "repo": "LemonFace0309/charles-skills", "path": "skills/design/charles-polish" },
+    { "name": "charles-design-principles", "repo": "LemonFace0309/charles-skills", "path": "skills/design/charles-design-principles" },
+    { "name": "charles-ux-animation", "repo": "LemonFace0309/charles-skills", "path": "skills/design/charles-ux-animation" },
+    { "name": "charles-design-laws", "repo": "LemonFace0309/charles-skills", "path": "skills/drops/charles-design-laws" },
+    { "name": "charles-app-audit", "repo": "LemonFace0309/charles-skills", "path": "skills/drops/charles-app-audit" },
+    { "name": "emil-design-eng", "repo": "emilkowalski/skills", "path": "skills/emil-design-eng" },
+    { "name": "apple-design", "repo": "emilkowalski/skills", "path": "skills/apple-design" },
+    { "name": "gestures", "repo": "emilkowalski/skills", "path": "skills/gestures" },
+    { "name": "impeccable", "repo": "pbakaus/impeccable", "path": ".claude/skills/impeccable" },
+    { "name": "frontend-design", "repo": "anthropics/skills", "path": "skills/frontend-design" },
+    { "name": "design-taste-frontend", "repo": "Leonxlnx/taste-skill", "path": "skills/taste-skill" }
+  ]
+}

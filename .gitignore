@@ -18,3 +18,17 @@ pnpm-debug.log*
 # Recherche concurrence (captures de sites tiers) : locale, jamais publiée ni commitée
 public/images/_trash-source/
 docs/research/
+
+# Notes perso
+prompt.txt
+
+# Skills Claude Code tiers : installés depuis GitHub (.claude/skills.json, scripts/install-skills.mjs)
+.agents/
+skills-lock.json
+.claude/skills/*
+!.claude/skills/jwetcash-ui/
+!.claude/skills/jwetcash-ui-paryajlakay/
+!.claude/skills/jwetcash-ui-paryajpam/
+!.claude/skills/jwetcash-ui-goalcash/
+!.claude/skills/saga-better-ui/
+!.claude/skills/master-design/
